@@ -356,7 +356,6 @@ The system utilizes multiple datasets, including:
 
 Special thanks to:
 
-- Athukorala Tea Factory – Pitigala Silanka
 - Athukorala Group (PVT) LTD
 - Supervisors and staff members
 - Tea plantation professionals who contributed valuable domain knowledge
@@ -365,8 +364,8 @@ Special thanks to:
 
 # 📜 License
 
-This project is developed for internship and educational purposes.
+This project was developed as part of an internship at Athukorala Group (PVT) LTD for educational and professional development purposes
 
 ---
 
-#🌿 Supporting Smarter Tea Plantation Management for Athukorala Group (PVT) LTD. ⭐
+🌿 Supporting Smarter Tea Plantation Management for Athukorala Group (PVT) LTD. ⭐

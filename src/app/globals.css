@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --background: #f7f6f1;
+  --surface: #ffffff;
+  --surface-muted: #f0ede4;
+  --foreground: #16241a;
+  --foreground-muted: #55645a;
+  --border: #e1ddd0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --tea-50: #f2f8f0;
+  --tea-100: #dfeed9;
+  --tea-200: #bedcb3;
+  --tea-300: #93c283;
+  --tea-400: #69a558;
+  --tea-500: #4a8740;
+  --tea-600: #396a32;
+  --tea-700: #2e5429;
+  --tea-800: #1f3820;
+  --tea-900: #16281a;
+
+  --gold-50: #fdf8ec;
+  --gold-100: #faedc4;
+  --gold-200: #f3d98a;
+  --gold-300: #e9c158;
+  --gold-400: #dba934;
+  --gold-500: #c2901f;
+  --gold-600: #9c7119;
+  --gold-700: #7a5714;
+
+  --success: #2f9e58;
+  --success-bg: #e6f6ec;
+  --warning: #c2901f;
+  --warning-bg: #fbf1dc;
+  --danger: #c23b2f;
+  --danger-bg: #fbe9e7;
+  --info: #2a6f97;
+  --info-bg: #e6f1f7;
+
+  --shadow-soft: 0 1px 2px rgba(22, 36, 26, 0.06), 0 4px 16px rgba(22, 36, 26, 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0e1712;
+    --surface: #15211a;
+    --surface-muted: #1b2a21;
+    --foreground: #e9f2ea;
+    --foreground-muted: #9db3a2;
+    --border: #24352a;
+
+    --tea-50: #16281a;
+    --tea-100: #1f3820;
+    --tea-200: #2e5429;
+    --tea-300: #396a32;
+    --tea-400: #4a8740;
+    --tea-500: #69a558;
+    --tea-600: #93c283;
+    --tea-700: #bedcb3;
+    --tea-800: #dfeed9;
+    --tea-900: #f2f8f0;
+
+    --success-bg: #16301f;
+    --warning-bg: #33270f;
+    --danger-bg: #351a16;
+    --info-bg: #112733;
+
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.35);
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #0e1712;
+  --surface: #15211a;
+  --surface-muted: #1b2a21;
+  --foreground: #e9f2ea;
+  --foreground-muted: #9db3a2;
+  --border: #24352a;
+  --tea-50: #16281a;
+  --tea-100: #1f3820;
+  --tea-200: #2e5429;
+  --tea-300: #396a32;
+  --tea-400: #4a8740;
+  --tea-500: #69a558;
+  --tea-600: #93c283;
+  --tea-700: #bedcb3;
+  --tea-800: #dfeed9;
+  --tea-900: #f2f8f0;
+  --success-bg: #16301f;
+  --warning-bg: #33270f;
+  --danger-bg: #351a16;
+  --info-bg: #112733;
+}
+
+:root[data-theme="light"] {
+  --background: #f7f6f1;
+  --surface: #ffffff;
+  --surface-muted: #f0ede4;
+  --foreground: #16241a;
+  --foreground-muted: #55645a;
+  --border: #e1ddd0;
+  --tea-50: #f2f8f0;
+  --tea-100: #dfeed9;
+  --tea-200: #bedcb3;
+  --tea-300: #93c283;
+  --tea-400: #69a558;
+  --tea-500: #4a8740;
+  --tea-600: #396a32;
+  --tea-700: #2e5429;
+  --tea-800: #1f3820;
+  --tea-900: #16281a;
+  --success-bg: #e6f6ec;
+  --warning-bg: #fbf1dc;
+  --danger-bg: #fbe9e7;
+  --info-bg: #e6f1f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+
+  --color-tea-50: var(--tea-50);
+  --color-tea-100: var(--tea-100);
+  --color-tea-200: var(--tea-200);
+  --color-tea-300: var(--tea-300);
+  --color-tea-400: var(--tea-400);
+  --color-tea-500: var(--tea-500);
+  --color-tea-600: var(--tea-600);
+  --color-tea-700: var(--tea-700);
+  --color-tea-800: var(--tea-800);
+  --color-tea-900: var(--tea-900);
+
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --font-sans: var(--font-manrope);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--tea-200);
+  color: var(--tea-900);
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  z-index: 0;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
 }

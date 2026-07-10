@@ -7,7 +7,6 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { treatmentGuide } from "@/lib/mockData";
 
 interface ScanResult {
@@ -17,12 +16,7 @@ interface ScanResult {
   isHealthy: boolean;
 }
 
-const MOCK_RESULTS: ScanResult[] = [
-  { disease: "Healthy", confidence: 97.2, severity: "Low", isHealthy: true },
-  { disease: "Red Leaf Spot", confidence: 91.4, severity: "Medium", isHealthy: false },
-  { disease: "White Spot", confidence: 88.6, severity: "High", isHealthy: false },
-  { disease: "Anthracnose", confidence: 84.1, severity: "Medium", isHealthy: false },
-];
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const history = [
   { id: "s1", block: "Block A1", disease: "Anthracnose", confidence: 89, severity: "Medium" as const, date: "2026-07-09" },
@@ -33,6 +27,7 @@ const history = [
 export default function DiseaseDetectionPage() {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -46,19 +41,34 @@ export default function DiseaseDetectionPage() {
     }
     setPreview(URL.createObjectURL(file));
     setFileName(file.name);
+    setSelectedFile(file);
     setResult(null);
   }, []);
 
-  function handleAnalyze() {
-    if (!preview) return;
+  async function handleAnalyze() {
+    if (!selectedFile) return;
     setLoading(true);
     setResult(null);
-    setTimeout(() => {
-      const pick = MOCK_RESULTS[Math.floor(Math.random() * MOCK_RESULTS.length)];
-      setResult(pick);
+    try {
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+      const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Prediction failed");
+
+      const scanResult: ScanResult = {
+        disease: data.disease,
+        confidence: data.confidence,
+        severity: data.severity,
+        isHealthy: data.isHealthy,
+      };
+      setResult(scanResult);
+      toast.success(scanResult.isHealthy ? "Leaf looks healthy" : `${scanResult.disease} detected`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not reach detection service");
+    } finally {
       setLoading(false);
-      toast.success(pick.isHealthy ? "Leaf looks healthy" : `${pick.disease} detected`);
-    }, 1400);
+    }
   }
 
   const guide = result ? treatmentGuide.find((t) => t.disease === result.disease) : undefined;
@@ -69,7 +79,6 @@ export default function DiseaseDetectionPage() {
         title="Tea Leaf Disease Detection"
         subtitle="Upload a leaf photo to identify disease, confidence and severity"
       />
-      <DemoDataBanner note="Analysis below is simulated. Connect the MobileNetV2 model endpoint to replace with real predictions." />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card>
@@ -123,6 +132,7 @@ export default function DiseaseDetectionPage() {
                     e.stopPropagation();
                     setPreview(null);
                     setFileName(null);
+                    setSelectedFile(null);
                     setResult(null);
                   }}
                 >
@@ -214,7 +224,10 @@ export default function DiseaseDetectionPage() {
 
       <Card className="mt-4">
         <CardHeader>
-          <h3 className="font-semibold text-foreground">Recent Scans</h3>
+          <div>
+            <h3 className="font-semibold text-foreground">Recent Scans</h3>
+            <p className="text-xs text-foreground-muted">Sample history — scan logging requires the database</p>
+          </div>
         </CardHeader>
         <CardBody>
           <div className="overflow-x-auto">

@@ -3,9 +3,10 @@
 import "./chartSetup";
 import { Doughnut } from "react-chartjs-2";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { usePrefersDark } from "@/lib/usePrefersDark";
 import { categorical, diseaseColorMap, chrome } from "@/lib/chartTheme";
-import type { diseaseClasses as DiseaseClasses } from "@/lib/mockData";
+import { diseaseKeyMap, type diseaseClasses as DiseaseClasses } from "@/lib/mockData";
 
 export function DiseaseDoughnutChart({
   classes,
@@ -14,6 +15,7 @@ export function DiseaseDoughnutChart({
   classes: typeof DiseaseClasses;
   height?: number;
 }) {
+  const { t } = useTranslation();
   const dark = usePrefersDark();
   const mode = dark ? "dark" : "light";
   const ink = chrome[mode];
@@ -55,7 +57,7 @@ export function DiseaseDoughnutChart({
                 const value = ds.data[i] as number;
                 const pct = ((value / total) * 100).toFixed(0);
                 return {
-                  text: `${label} — ${pct}%`,
+                  text: `${t(`diseases.${diseaseKeyMap[label]}`)} — ${pct}%`,
                   fillStyle: (ds.backgroundColor as string[])[i],
                   strokeStyle: (ds.backgroundColor as string[])[i],
                   fontColor: "#ffffff",
@@ -74,12 +76,12 @@ export function DiseaseDoughnutChart({
           padding: 10,
           callbacks: {
             label: (ctx: { label?: string; parsed: number }) =>
-              `${ctx.label}: ${ctx.parsed} samples (${((ctx.parsed / total) * 100).toFixed(1)}%)`,
+              `${t(`diseases.${diseaseKeyMap[ctx.label ?? ""]}`)}: ${ctx.parsed} samples (${((ctx.parsed / total) * 100).toFixed(1)}%)`,
           },
         },
       },
     }),
-    [ink, total]
+    [ink, total, t]
   );
 
   return (

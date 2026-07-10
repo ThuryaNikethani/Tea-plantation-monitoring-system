@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useTranslation } from "react-i18next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
-import { regions } from "@/lib/mockData";
+import { regions, riskKeyMap, zoneKeyMap } from "@/lib/mockData";
 
 const PlantationMap = dynamic(() => import("@/components/map/PlantationMap"), {
   ssr: false,
@@ -15,10 +16,11 @@ const PlantationMap = dynamic(() => import("@/components/map/PlantationMap"), {
 });
 
 export default function MapPage() {
+  const { t } = useTranslation();
   return (
     <div>
-      <SectionHeader title="Interactive Plantation Map" subtitle="Estate locations, risk levels and disease hotspots" />
-      <DemoDataBanner note="Coordinates are approximate placeholders for the estate divisions listed. Replace with surveyed plantation boundaries." />
+      <SectionHeader title={t("map.title")} subtitle={t("map.subtitle")} />
+      <DemoDataBanner note={t("map.demoNote") ?? undefined} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="h-[520px] overflow-hidden xl:col-span-2">
@@ -29,14 +31,14 @@ export default function MapPage() {
 
         <Card>
           <CardBody className="flex flex-col gap-3">
-            <h3 className="font-semibold text-foreground">Divisions</h3>
+            <h3 className="font-semibold text-foreground">{t("map.divisions")}</h3>
             {regions.map((r) => (
               <div key={r.id} className="flex items-center justify-between rounded-xl bg-surface-muted p-3">
                 <div>
-                  <p className="text-sm font-medium text-foreground">{r.name}</p>
-                  <p className="text-xs text-foreground-muted">{r.district} · {r.zone}</p>
+                  <p className="text-sm font-medium text-foreground">{t(`regions.${r.id}.name`)}</p>
+                  <p className="text-xs text-foreground-muted">{t(`regions.${r.id}.district`)} · {t(`common.${zoneKeyMap[r.zone]}`)}</p>
                 </div>
-                <Badge variant={riskVariant(r.risk)}>{r.risk}</Badge>
+                <Badge variant={riskVariant(r.risk)}>{t(`common.${riskKeyMap[r.risk]}`)}</Badge>
               </div>
             ))}
           </CardBody>

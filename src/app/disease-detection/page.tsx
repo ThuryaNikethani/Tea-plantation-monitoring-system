@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { FiUploadCloud, FiImage, FiLoader, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { treatmentGuide } from "@/lib/mockData";
+import { treatmentGuide, diseaseKeyMap } from "@/lib/mockData";
 
 interface ScanResult {
   disease: string;
@@ -18,6 +19,8 @@ interface ScanResult {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const severityKeyMap = { Low: "low", Medium: "medium", High: "high" } as const;
+
 const history = [
   { id: "s1", block: "Block A1", disease: "Anthracnose", confidence: 89, severity: "Medium" as const, date: "2026-07-09" },
   { id: "s2", block: "Block C2", disease: "Healthy", confidence: 98, severity: "Low" as const, date: "2026-07-08" },
@@ -25,6 +28,7 @@ const history = [
 ];
 
 export default function DiseaseDetectionPage() {
+  const { t } = useTranslation();
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -33,17 +37,20 @@ export default function DiseaseDetectionPage() {
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = useCallback((file: File | undefined) => {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please upload an image file");
-      return;
-    }
-    setPreview(URL.createObjectURL(file));
-    setFileName(file.name);
-    setSelectedFile(file);
-    setResult(null);
-  }, []);
+  const handleFile = useCallback(
+    (file: File | undefined) => {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        toast.error(t("disease.pleaseUploadImage"));
+        return;
+      }
+      setPreview(URL.createObjectURL(file));
+      setFileName(file.name);
+      setSelectedFile(file);
+      setResult(null);
+    },
+    [t]
+  );
 
   async function handleAnalyze() {
     if (!selectedFile) return;
@@ -54,7 +61,7 @@ export default function DiseaseDetectionPage() {
       formData.append("file", selectedFile);
       const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Prediction failed");
+      if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
 
       const scanResult: ScanResult = {
         disease: data.disease,
@@ -63,27 +70,26 @@ export default function DiseaseDetectionPage() {
         isHealthy: data.isHealthy,
       };
       setResult(scanResult);
-      toast.success(scanResult.isHealthy ? "Leaf looks healthy" : `${scanResult.disease} detected`);
+      const translatedDisease = t(`diseases.${diseaseKeyMap[scanResult.disease]}`);
+      toast.success(scanResult.isHealthy ? t("disease.leafLooksHealthy") : `${translatedDisease} ${t("disease.detectedSuffix")}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not reach detection service");
+      toast.error(err instanceof Error ? err.message : t("disease.couldNotReach"));
     } finally {
       setLoading(false);
     }
   }
 
-  const guide = result ? treatmentGuide.find((t) => t.disease === result.disease) : undefined;
+  const guide = result ? treatmentGuide.find((g) => g.disease === result.disease) : undefined;
+  const guideSlug = result ? diseaseKeyMap[result.disease] : undefined;
 
   return (
     <div>
-      <SectionHeader
-        title="Tea Leaf Disease Detection"
-        subtitle="Upload a leaf photo to identify disease, confidence and severity"
-      />
+      <SectionHeader title={t("disease.title")} subtitle={t("disease.subtitle")} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader>
-            <h3 className="font-semibold text-foreground">Upload Leaf Image</h3>
+            <h3 className="font-semibold text-foreground">{t("disease.uploadTitle")}</h3>
           </CardHeader>
           <CardBody>
             <div
@@ -104,12 +110,12 @@ export default function DiseaseDetectionPage() {
             >
               {preview ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={preview} alt="Leaf preview" className="max-h-56 rounded-lg object-contain" />
+                <img src={preview} alt={t("disease.leafPreviewAlt")} className="max-h-56 rounded-lg object-contain" />
               ) : (
                 <>
                   <FiUploadCloud size={32} className="text-tea-500" />
-                  <p className="text-sm font-medium text-foreground">Drag &amp; drop a leaf image here</p>
-                  <p className="text-xs text-foreground-muted">or click to browse · JPG, PNG up to 10MB</p>
+                  <p className="text-sm font-medium text-foreground">{t("disease.dragDrop")}</p>
+                  <p className="text-xs text-foreground-muted">{t("disease.browseHint")}</p>
                 </>
               )}
               <input
@@ -136,7 +142,7 @@ export default function DiseaseDetectionPage() {
                     setResult(null);
                   }}
                 >
-                  Remove
+                  {t("disease.remove")}
                 </button>
               </div>
             )}
@@ -144,10 +150,10 @@ export default function DiseaseDetectionPage() {
             <Button className="mt-4 w-full" disabled={!preview || loading} onClick={handleAnalyze}>
               {loading ? (
                 <>
-                  <FiLoader className="animate-spin" size={16} /> Analyzing...
+                  <FiLoader className="animate-spin" size={16} /> {t("disease.analyzing")}
                 </>
               ) : (
-                "Analyze Leaf"
+                t("disease.analyzeButton")
               )}
             </Button>
           </CardBody>
@@ -155,19 +161,19 @@ export default function DiseaseDetectionPage() {
 
         <Card>
           <CardHeader>
-            <h3 className="font-semibold text-foreground">Detection Result</h3>
+            <h3 className="font-semibold text-foreground">{t("disease.resultTitle")}</h3>
           </CardHeader>
           <CardBody>
             {!result && !loading && (
               <div className="flex h-64 flex-col items-center justify-center gap-2 text-center text-foreground-muted">
                 <FiAlertCircle size={28} />
-                <p className="text-sm">Upload and analyze an image to see results here.</p>
+                <p className="text-sm">{t("disease.emptyResult")}</p>
               </div>
             )}
             {loading && (
               <div className="flex h-64 flex-col items-center justify-center gap-2 text-foreground-muted">
                 <FiLoader className="animate-spin text-tea-500" size={28} />
-                <p className="text-sm">Running MobileNetV2 classifier...</p>
+                <p className="text-sm">{t("disease.runningClassifier")}</p>
               </div>
             )}
             {result && !loading && (
@@ -179,11 +185,11 @@ export default function DiseaseDetectionPage() {
                     <FiAlertCircle className="text-danger" size={28} />
                   )}
                   <div>
-                    <p className="text-lg font-bold text-foreground">{result.disease}</p>
-                    <p className="text-xs text-foreground-muted">Confidence {result.confidence.toFixed(1)}%</p>
+                    <p className="text-lg font-bold text-foreground">{t(`diseases.${diseaseKeyMap[result.disease]}`)}</p>
+                    <p className="text-xs text-foreground-muted">{t("disease.confidence")} {result.confidence.toFixed(1)}%</p>
                   </div>
                   <Badge variant={result.isHealthy ? "success" : riskVariant(result.severity)} className="ml-auto">
-                    {result.isHealthy ? "Healthy" : `${result.severity} severity`}
+                    {result.isHealthy ? t("disease.healthyBadge") : `${t(`common.${severityKeyMap[result.severity]}`)} ${t("disease.severitySuffix")}`}
                   </Badge>
                 </div>
 
@@ -194,26 +200,24 @@ export default function DiseaseDetectionPage() {
                   />
                 </div>
 
-                {guide ? (
+                {guide && guideSlug ? (
                   <div className="mt-5 space-y-3 text-sm">
                     <div>
-                      <p className="font-semibold text-foreground">Symptoms</p>
-                      <p className="text-foreground-muted">{guide.symptoms}</p>
+                      <p className="font-semibold text-foreground">{t("disease.symptoms")}</p>
+                      <p className="text-foreground-muted">{t(`treatmentGuide.${guideSlug}.symptoms`)}</p>
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">Recommended Treatment</p>
-                      <p className="text-foreground-muted">{guide.treatment}</p>
+                      <p className="font-semibold text-foreground">{t("disease.recommendedTreatment")}</p>
+                      <p className="text-foreground-muted">{t(`treatmentGuide.${guideSlug}.treatment`)}</p>
                     </div>
                     <div>
-                      <p className="font-semibold text-foreground">Prevention</p>
-                      <p className="text-foreground-muted">{guide.prevention}</p>
+                      <p className="font-semibold text-foreground">{t("disease.prevention")}</p>
+                      <p className="text-foreground-muted">{t(`treatmentGuide.${guideSlug}.prevention`)}</p>
                     </div>
                   </div>
                 ) : (
                   result.isHealthy && (
-                    <p className="mt-5 text-sm text-foreground-muted">
-                      No disease detected. Continue routine monitoring and scheduled fertilizer plan.
-                    </p>
+                    <p className="mt-5 text-sm text-foreground-muted">{t("disease.noDiseaseDetected")}</p>
                   )
                 )}
               </div>
@@ -225,8 +229,8 @@ export default function DiseaseDetectionPage() {
       <Card className="mt-4">
         <CardHeader>
           <div>
-            <h3 className="font-semibold text-foreground">Recent Scans</h3>
-            <p className="text-xs text-foreground-muted">Sample history — scan logging requires the database</p>
+            <h3 className="font-semibold text-foreground">{t("disease.recentScans")}</h3>
+            <p className="text-xs text-foreground-muted">{t("disease.recentScansNote")}</p>
           </div>
         </CardHeader>
         <CardBody>
@@ -234,21 +238,23 @@ export default function DiseaseDetectionPage() {
             <table className="w-full min-w-[520px] text-left text-sm">
               <thead>
                 <tr className="text-xs uppercase tracking-wide text-foreground-muted">
-                  <th className="pb-2 font-semibold">Block</th>
-                  <th className="pb-2 font-semibold">Result</th>
-                  <th className="pb-2 font-semibold">Confidence</th>
-                  <th className="pb-2 font-semibold">Severity</th>
-                  <th className="pb-2 font-semibold">Date</th>
+                  <th className="pb-2 font-semibold">{t("disease.tableBlock")}</th>
+                  <th className="pb-2 font-semibold">{t("disease.tableResult")}</th>
+                  <th className="pb-2 font-semibold">{t("disease.tableConfidence")}</th>
+                  <th className="pb-2 font-semibold">{t("disease.tableSeverity")}</th>
+                  <th className="pb-2 font-semibold">{t("disease.tableDate")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {history.map((h) => (
                   <tr key={h.id}>
                     <td className="py-2.5 font-medium text-foreground">{h.block}</td>
-                    <td className="py-2.5 text-foreground-muted">{h.disease}</td>
+                    <td className="py-2.5 text-foreground-muted">{t(`diseases.${diseaseKeyMap[h.disease]}`)}</td>
                     <td className="py-2.5 text-foreground-muted">{h.confidence}%</td>
                     <td className="py-2.5">
-                      <Badge variant={h.disease === "Healthy" ? "success" : riskVariant(h.severity)}>{h.severity}</Badge>
+                      <Badge variant={h.disease === "Healthy" ? "success" : riskVariant(h.severity)}>
+                        {t(`common.${severityKeyMap[h.severity]}`)}
+                      </Badge>
                     </td>
                     <td className="py-2.5 text-foreground-muted">{h.date}</td>
                   </tr>

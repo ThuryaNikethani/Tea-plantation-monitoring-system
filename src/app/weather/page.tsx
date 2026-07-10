@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { FiThermometer, FiDroplet, FiCloudRain, FiWind } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
@@ -18,32 +19,33 @@ const forecast = [
 ];
 
 export default function WeatherPage() {
+  const { t } = useTranslation();
   return (
     <div>
-      <SectionHeader title="Weather Analysis" subtitle="Pitigala Sri Lanka Estate · Galle District" />
-      <DemoDataBanner note="Weather figures are sample values. Connect Open-Meteo / NASA POWER API for live data." />
+      <SectionHeader title={t("weather.title")} subtitle={t("weather.subtitle")} />
+      <DemoDataBanner note={t("weather.demoNote") ?? undefined} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Temperature" value="29.2°C" delta="Feels like 31.4°C" icon={FiThermometer} tone="gold" />
-        <StatCard label="Humidity" value="78%" delta="High — favors fungal spread" trend="up" icon={FiDroplet} tone="info" />
-        <StatCard label="Rainfall (7d)" value="112 mm" delta="+24mm vs last week" trend="up" icon={FiCloudRain} tone="tea" />
-        <StatCard label="Wind Speed" value="13 km/h" delta="Dominant SW" icon={FiWind} tone="danger" />
+        <StatCard label={t("weather.temperature")} value="29.2°C" delta={t("weather.feelsLike")} icon={FiThermometer} tone="gold" />
+        <StatCard label={t("weather.humidity")} value="78%" delta={t("weather.humidityDelta")} trend="up" icon={FiDroplet} tone="info" />
+        <StatCard label={t("weather.rainfall7d")} value="112 mm" delta={t("weather.rainfallDelta")} trend="up" icon={FiCloudRain} tone="tea" />
+        <StatCard label={t("weather.windSpeed")} value="13 km/h" delta={t("weather.windDelta")} icon={FiWind} tone="danger" />
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader>
             <div>
-              <h3 className="font-semibold text-foreground">Temperature Trend</h3>
-              <p className="text-sm text-foreground-muted">Daily max / min (°C), last 7 days</p>
+              <h3 className="font-semibold text-foreground">{t("weather.temperatureTrend")}</h3>
+              <p className="text-sm text-foreground-muted">{t("weather.temperatureTrendSubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody>
             <TrendLineChart
               labels={weatherWeekly.labels}
               series={[
-                { label: "Max Temp", data: weatherWeekly.tempMax, hue: "orange" },
-                { label: "Min Temp", data: weatherWeekly.tempMin, hue: "blue" },
+                { label: t("weather.maxTemp"), data: weatherWeekly.tempMax, hue: "orange" },
+                { label: t("weather.minTemp"), data: weatherWeekly.tempMin, hue: "blue" },
               ]}
               unit="°C"
             />
@@ -53,8 +55,8 @@ export default function WeatherPage() {
         <Card>
           <CardHeader>
             <div>
-              <h3 className="font-semibold text-foreground">Rainfall</h3>
-              <p className="text-sm text-foreground-muted">Daily rainfall (mm), last 7 days</p>
+              <h3 className="font-semibold text-foreground">{t("weather.rainfallTitle")}</h3>
+              <p className="text-sm text-foreground-muted">{t("weather.rainfallSubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody>
@@ -67,18 +69,18 @@ export default function WeatherPage() {
         <Card>
           <CardHeader>
             <div>
-              <h3 className="font-semibold text-foreground">Relative Humidity</h3>
-              <p className="text-sm text-foreground-muted">Daily average (%), last 7 days</p>
+              <h3 className="font-semibold text-foreground">{t("weather.humidityTitle")}</h3>
+              <p className="text-sm text-foreground-muted">{t("weather.humiditySubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody>
-            <TrendLineChart labels={weatherWeekly.labels} series={[{ label: "Humidity", data: weatherWeekly.humidity, hue: "aqua", fill: true }]} unit="%" />
+            <TrendLineChart labels={weatherWeekly.labels} series={[{ label: t("weather.humiditySeriesLabel"), data: weatherWeekly.humidity, hue: "aqua", fill: true }]} unit="%" />
           </CardBody>
         </Card>
 
         <Card>
           <CardHeader>
-            <h3 className="font-semibold text-foreground">5-Day Forecast</h3>
+            <h3 className="font-semibold text-foreground">{t("weather.forecast")}</h3>
           </CardHeader>
           <CardBody>
             <div className="grid grid-cols-5 gap-2 text-center">

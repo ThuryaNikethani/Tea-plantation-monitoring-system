@@ -60,7 +60,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-border p-4">
         <div className="rounded-xl bg-tea-50 p-3.5">
           <p className="text-xs font-semibold text-tea-700">Athukorala Group (PVT) LTD</p>
-          <p className="mt-0.5 text-[11px] text-tea-600/80">Decision Support System v0.1</p>
+          <p className="mt-0.5 text-[11px] text-tea-600/80">{t("common.decisionSupportSystem")}</p>
         </div>
       </div>
     </div>

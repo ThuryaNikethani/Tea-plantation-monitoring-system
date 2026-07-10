@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { FiTrendingUp } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -22,6 +23,7 @@ interface FormValues {
 }
 
 export default function YieldPredictionPage() {
+  const { t } = useTranslation();
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     defaultValues: { region: regions[0].id, variety: teaVarieties[0], area: 4.5, month: "Jul", rainfall: 180, temperature: 27 },
   });
@@ -32,30 +34,30 @@ export default function YieldPredictionPage() {
     const perHa = Math.round(base);
     const perMonth = Math.round(perHa * values.area);
     setPrediction({ perHa, perMonth });
-    toast.success("Yield prediction generated");
+    toast.success(t("yieldPred.toastSuccess"));
   }
 
   return (
     <div>
-      <SectionHeader title="Yield Prediction" subtitle="Estimate expected tea yield from plantation and environmental factors" />
-      <DemoDataBanner note="Prediction uses a placeholder formula. Swap in the trained Gradient Boosting / XGBoost regressor once ready." />
+      <SectionHeader title={t("yieldPred.title")} subtitle={t("yieldPred.subtitle")} />
+      <DemoDataBanner note={t("yieldPred.demoNote") ?? undefined} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-1">
           <CardHeader>
-            <h3 className="font-semibold text-foreground">Plantation Inputs</h3>
+            <h3 className="font-semibold text-foreground">{t("yieldPred.plantationInputs")}</h3>
           </CardHeader>
           <CardBody>
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-              <Field label="Region / Division">
+              <Field label={t("yieldPred.regionDivision")}>
                 <select {...register("region")} className={selectClass}>
                   {regions.map((r) => (
-                    <option key={r.id} value={r.id}>{r.name}</option>
+                    <option key={r.id} value={r.id}>{t(`regions.${r.id}.name`)}</option>
                   ))}
                 </select>
               </Field>
 
-              <Field label="Tea Variety">
+              <Field label={t("yieldPred.teaVariety")}>
                 <select {...register("variety")} className={selectClass}>
                   {teaVarieties.map((v) => (
                     <option key={v} value={v}>{v}</option>
@@ -63,11 +65,11 @@ export default function YieldPredictionPage() {
                 </select>
               </Field>
 
-              <Field label="Plantation Area (ha)" error={errors.area?.message}>
-                <input type="number" step="0.1" className={inputClass} {...register("area", { required: "Required", valueAsNumber: true, min: 0.1 })} />
+              <Field label={t("yieldPred.plantationArea")} error={errors.area ? t("yieldPred.required") ?? undefined : undefined}>
+                <input type="number" step="0.1" className={inputClass} {...register("area", { required: true, valueAsNumber: true, min: 0.1 })} />
               </Field>
 
-              <Field label="Target Month">
+              <Field label={t("yieldPred.targetMonth")}>
                 <select {...register("month")} className={selectClass}>
                   {months.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -75,15 +77,15 @@ export default function YieldPredictionPage() {
                 </select>
               </Field>
 
-              <Field label="Expected Rainfall (mm)">
+              <Field label={t("yieldPred.expectedRainfall")}>
                 <input type="number" className={inputClass} {...register("rainfall", { valueAsNumber: true })} />
               </Field>
 
-              <Field label="Avg. Temperature (°C)">
+              <Field label={t("yieldPred.avgTemperature")}>
                 <input type="number" step="0.1" className={inputClass} {...register("temperature", { valueAsNumber: true })} />
               </Field>
 
-              <Button type="submit" className="mt-1 w-full">Predict Yield</Button>
+              <Button type="submit" className="mt-1 w-full">{t("yieldPred.predictButton")}</Button>
             </form>
           </CardBody>
         </Card>
@@ -91,13 +93,13 @@ export default function YieldPredictionPage() {
         <div className="flex flex-col gap-4 xl:col-span-2">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <StatCard
-              label="Predicted Yield (per ha)"
+              label={t("yieldPred.predictedPerHa")}
               value={prediction ? `${prediction.perHa.toLocaleString()} kg/ha` : "—"}
               icon={FiTrendingUp}
               tone="tea"
             />
             <StatCard
-              label="Predicted Yield (block/month)"
+              label={t("yieldPred.predictedPerMonth")}
               value={prediction ? `${prediction.perMonth.toLocaleString()} kg` : "—"}
               icon={FiTrendingUp}
               tone="gold"
@@ -107,12 +109,12 @@ export default function YieldPredictionPage() {
           <Card>
             <CardHeader>
               <div>
-                <h3 className="font-semibold text-foreground">Historical Yield Trend</h3>
-                <p className="text-sm text-foreground-muted">kg/ha over the last 12 months</p>
+                <h3 className="font-semibold text-foreground">{t("yieldPred.historicalTrend")}</h3>
+                <p className="text-sm text-foreground-muted">{t("yieldPred.historicalTrendSubtitle")}</p>
               </div>
             </CardHeader>
             <CardBody>
-              <TrendLineChart labels={months} series={[{ label: "Yield (kg/ha)", data: yieldTrend, hue: "aqua", fill: true }]} />
+              <TrendLineChart labels={months} series={[{ label: t("yieldPred.seriesLabel"), data: yieldTrend, hue: "aqua", fill: true }]} />
             </CardBody>
           </Card>
         </div>

@@ -20,7 +20,7 @@ const inputClass =
   "w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-foreground focus:border-tea-400 focus:outline-none";
 
 export default function SettingsPage() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [role, setRole] = useState("Estate Officer");
   const [location, setLocation] = useState("Pitigala Sri Lanka");
 
@@ -33,30 +33,30 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <SectionHeader title="Settings" subtitle="Account, notification and language preferences" />
-      <DemoDataBanner note="These preferences are stored locally for preview only — user accounts and saved settings require the backend." />
+      <SectionHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
+      <DemoDataBanner note={t("settings.demoNote") ?? undefined} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader>
             <div>
               <h3 className="flex items-center gap-2 font-semibold text-foreground">
-                <FiUser size={16} className="text-tea-600" /> Profile
+                <FiUser size={16} className="text-tea-600" /> {t("settings.profile")}
               </h3>
-              <p className="text-sm text-foreground-muted">Displayed in the account menu</p>
+              <p className="text-sm text-foreground-muted">{t("settings.profileSubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody className="flex flex-col gap-4">
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-foreground-muted">Role</span>
+              <span className="mb-1.5 block text-sm font-medium text-foreground-muted">{t("settings.role")}</span>
               <input className={inputClass} value={role} onChange={(e) => setRole(e.target.value)} />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-foreground-muted">Estate / Location</span>
+              <span className="mb-1.5 block text-sm font-medium text-foreground-muted">{t("settings.location")}</span>
               <input className={inputClass} value={location} onChange={(e) => setLocation(e.target.value)} />
             </label>
-            <Button className="w-fit" onClick={() => toast.success("Profile saved")}>
-              Save Profile
+            <Button className="w-fit" onClick={() => toast.success(t("settings.profileSaved"))}>
+              {t("settings.saveProfile")}
             </Button>
           </CardBody>
         </Card>
@@ -65,9 +65,9 @@ export default function SettingsPage() {
           <CardHeader>
             <div>
               <h3 className="flex items-center gap-2 font-semibold text-foreground">
-                <FiGlobe size={16} className="text-tea-600" /> Language
+                <FiGlobe size={16} className="text-tea-600" /> {t("settings.language")}
               </h3>
-              <p className="text-sm text-foreground-muted">Interface language across the app</p>
+              <p className="text-sm text-foreground-muted">{t("settings.languageSubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody className="flex flex-col gap-2">
@@ -91,33 +91,33 @@ export default function SettingsPage() {
           <CardHeader>
             <div>
               <h3 className="flex items-center gap-2 font-semibold text-foreground">
-                <FiBell size={16} className="text-tea-600" /> Notification Preferences
+                <FiBell size={16} className="text-tea-600" /> {t("settings.notificationPrefs")}
               </h3>
-              <p className="text-sm text-foreground-muted">Choose which alerts you want to receive</p>
+              <p className="text-sm text-foreground-muted">{t("settings.notificationPrefsSubtitle")}</p>
             </div>
           </CardHeader>
           <CardBody className="flex flex-col divide-y divide-border">
             <PreferenceRow
-              title="Disease Alerts"
-              description="High disease-risk detections across estate divisions"
+              title={t("settings.diseaseAlerts")}
+              description={t("settings.diseaseAlertsDesc")}
               checked={alerts.disease}
               onChange={(v) => setAlerts((a) => ({ ...a, disease: v }))}
             />
             <PreferenceRow
-              title="Weather Alerts"
-              description="Heavy rainfall, high humidity and storm warnings"
+              title={t("settings.weatherAlerts")}
+              description={t("settings.weatherAlertsDesc")}
               checked={alerts.weather}
               onChange={(v) => setAlerts((a) => ({ ...a, weather: v }))}
             />
             <PreferenceRow
-              title="Fertilizer Reminders"
-              description="Scheduled application dates for each block"
+              title={t("settings.fertilizerReminders")}
+              description={t("settings.fertilizerRemindersDesc")}
               checked={alerts.fertilizer}
               onChange={(v) => setAlerts((a) => ({ ...a, fertilizer: v }))}
             />
             <PreferenceRow
-              title="Harvest Reminders"
-              description="Optimal plucking window notifications"
+              title={t("settings.harvestReminders")}
+              description={t("settings.harvestRemindersDesc")}
               checked={alerts.harvest}
               onChange={(v) => setAlerts((a) => ({ ...a, harvest: v }))}
             />

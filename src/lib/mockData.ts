@@ -15,6 +15,17 @@ export const diseaseClasses = [
   { name: "Gray Light", count: 27 },
 ];
 
+export const diseaseKeyMap: Record<string, string> = {
+  Healthy: "healthy",
+  "Red Leaf Spot": "redLeafSpot",
+  "White Spot": "whiteSpot",
+  "Brown Blight": "brownBlight",
+  "Algal Leaf": "algalLeaf",
+  "Bird Eye Spot": "birdEyeSpot",
+  Anthracnose: "anthracnose",
+  "Gray Light": "grayLight",
+};
+
 export const weatherWeekly = {
   labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   tempMax: [29.4, 30.1, 28.7, 27.9, 29.2, 30.5, 31.0],
@@ -44,21 +55,33 @@ export const regions: Region[] = [
   { id: "nuwaraeliya", name: "Nuwara Eliya Estate", district: "Nuwara Eliya", zone: "High-grown", lat: 6.9497, lng: 80.7891, risk: "Medium", diseaseActivity: 22, rainfall7d: 88 },
 ];
 
+export const zoneKeyMap: Record<Region["zone"], string> = {
+  "Low-grown": "zoneLow",
+  "Mid-grown": "zoneMid",
+  "High-grown": "zoneHigh",
+};
+
+export const riskKeyMap: Record<Region["risk"], string> = {
+  Low: "low",
+  Medium: "medium",
+  High: "high",
+};
+
 export interface AppNotification {
   id: string;
   type: "disease" | "weather" | "fertilizer" | "harvest";
   title: string;
   message: string;
-  time: string;
+  hoursAgo: number;
   severity: "info" | "warning" | "danger";
 }
 
 export const notifications: AppNotification[] = [
-  { id: "n1", type: "disease", title: "High disease risk — Neluwa Estate", message: "Red Leaf Spot activity up 18% this week amid sustained humidity above 85%.", time: "2h ago", severity: "danger" },
-  { id: "n2", type: "weather", title: "Heavy rainfall alert", message: "112mm rainfall expected over the next 48 hours across Galle low-grown blocks.", time: "5h ago", severity: "warning" },
-  { id: "n3", type: "fertilizer", title: "Fertilizer application due", message: "Block C2 (Pitigala Sri Lanka) is due for its scheduled NPK top-dressing.", time: "1d ago", severity: "info" },
-  { id: "n4", type: "harvest", title: "Optimal harvest window", message: "Weather and shoot maturity indicate an ideal plucking window in the next 3 days.", time: "1d ago", severity: "info" },
-  { id: "n5", type: "disease", title: "Anthracnose detected", message: "Field scan flagged 4 new Anthracnose cases in Block A1.", time: "2d ago", severity: "warning" },
+  { id: "n1", type: "disease", title: "High disease risk — Neluwa Estate", message: "Red Leaf Spot activity up 18% this week amid sustained humidity above 85%.", hoursAgo: 2, severity: "danger" },
+  { id: "n2", type: "weather", title: "Heavy rainfall alert", message: "112mm rainfall expected over the next 48 hours across Galle low-grown blocks.", hoursAgo: 5, severity: "warning" },
+  { id: "n3", type: "fertilizer", title: "Fertilizer application due", message: "Block C2 (Pitigala Sri Lanka) is due for its scheduled NPK top-dressing.", hoursAgo: 24, severity: "info" },
+  { id: "n4", type: "harvest", title: "Optimal harvest window", message: "Weather and shoot maturity indicate an ideal plucking window in the next 3 days.", hoursAgo: 24, severity: "info" },
+  { id: "n5", type: "disease", title: "Anthracnose detected", message: "Field scan flagged 4 new Anthracnose cases in Block A1.", hoursAgo: 48, severity: "warning" },
 ];
 
 export const reportTypes = [
@@ -127,3 +150,24 @@ export const treatmentGuide = [
 export const teaVarieties = ["TRI 2025", "TRI 2043", "TRI 3055", "DT1", "DN", "CH 13"];
 export const soilTypes = ["Reddish Brown Latosolic", "Red Yellow Podzolic", "Immature Brown Loam"];
 export const growthStages = ["Nursery", "Young (1-3 yrs)", "Immature (3-5 yrs)", "Mature", "Old/Rejuvenation"];
+
+export const soilTypeKeyMap: Record<string, string> = {
+  "Reddish Brown Latosolic": "reddishBrownLatosolic",
+  "Red Yellow Podzolic": "redYellowPodzolic",
+  "Immature Brown Loam": "immatureBrownLoam",
+};
+
+export const growthStageKeyMap: Record<string, string> = {
+  Nursery: "nursery",
+  "Young (1-3 yrs)": "young",
+  "Immature (3-5 yrs)": "immature",
+  Mature: "mature",
+  "Old/Rejuvenation": "oldRejuvenation",
+};
+
+export const harvestUpcoming = [
+  { key: "a1", status: "Optimal" as const },
+  { key: "c2", status: "Optimal" as const },
+  { key: "elpitiya", status: "Delay Advised" as const },
+  { key: "neluwa", status: "Not Recommended" as const },
+];

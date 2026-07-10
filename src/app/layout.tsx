@@ -13,7 +13,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "Athukorala Group (PVT) LTD. | Plantation Intelligence",
   description:
-    "Plantation monitoring, disease detection, yield prediction and decision support system for Athukorala Tea Factory, Pitigala Silanka.",
+    "Plantation monitoring, disease detection, yield prediction and decision support system for Athukorala Tea Factory, Pitigala Sri Lanka.",
 };
 
 export default function RootLayout({

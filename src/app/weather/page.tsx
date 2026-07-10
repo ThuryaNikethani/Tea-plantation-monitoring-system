@@ -20,7 +20,7 @@ const forecast = [
 export default function WeatherPage() {
   return (
     <div>
-      <SectionHeader title="Weather Analysis" subtitle="Pitigala Silanka Estate · Galle District" />
+      <SectionHeader title="Weather Analysis" subtitle="Pitigala Sri Lanka Estate · Galle District" />
       <DemoDataBanner note="Weather figures are sample values. Connect Open-Meteo / NASA POWER API for live data." />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

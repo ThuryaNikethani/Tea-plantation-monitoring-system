@@ -7,7 +7,7 @@ const resources = {
   en: {
     translation: {
       brand: "Athukorala Group (PVT) LTD.",
-      tagline: "Pitigala Silanka",
+      tagline: "Pitigala Sri Lanka",
       search: "Search plantations, reports, diseases...",
       notifications: "Notifications",
       nav: {
@@ -30,7 +30,7 @@ const resources = {
   si: {
     translation: {
       brand: "Athukorala Group (PVT) LTD.",
-      tagline: "පිටිගල සිලංක",
+      tagline: "පිටිගල ශ්‍රී ලංකා",
       search: "වතු, වාර්තා, රෝග සොයන්න...",
       notifications: "දැනුම්දීම්",
       nav: {
@@ -53,7 +53,7 @@ const resources = {
   ta: {
     translation: {
       brand: "Athukorala Group (PVT) LTD.",
-      tagline: "பிடிகல சிலங்கா",
+      tagline: "பிடிகல இலங்கை",
       search: "தோட்டங்கள், அறிக்கைகள், நோய்களைத் தேடுங்கள்...",
       notifications: "அறிவிப்புகள்",
       nav: {

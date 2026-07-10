@@ -8,8 +8,8 @@ import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { regions } from "@/lib/mockData";
 
 const upcoming = [
-  { block: "Pitigala Silanka — Block A1", window: "12 – 14 Jul 2026", status: "Optimal" as const, note: "Shoot maturity ideal, dry spell forecast" },
-  { block: "Pitigala Silanka — Block C2", window: "15 – 17 Jul 2026", status: "Optimal" as const, note: "No active disease pressure" },
+  { block: "Pitigala Sri Lanka — Block A1", window: "12 – 14 Jul 2026", status: "Optimal" as const, note: "Shoot maturity ideal, dry spell forecast" },
+  { block: "Pitigala Sri Lanka — Block C2", window: "15 – 17 Jul 2026", status: "Optimal" as const, note: "No active disease pressure" },
   { block: "Elpitiya Division", window: "18 – 20 Jul 2026", status: "Delay Advised" as const, note: "Heavy rainfall expected, wait 2 days" },
   { block: "Neluwa Estate", window: "On hold", status: "Not Recommended" as const, note: "High Red Leaf Spot activity — treat before plucking" },
 ];
@@ -32,7 +32,7 @@ export default function HarvestPage() {
             <FiScissors size={24} />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-tea-600">Recommended Window — Pitigala Silanka Estate</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-tea-600">Recommended Window — Pitigala Sri Lanka Estate</p>
             <p className="text-xl font-bold text-tea-800">12 – 14 July 2026</p>
           </div>
           <div className="ml-auto grid grid-cols-1 gap-3 sm:grid-cols-3">

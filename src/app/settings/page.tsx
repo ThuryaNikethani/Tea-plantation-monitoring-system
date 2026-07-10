@@ -22,7 +22,7 @@ const inputClass =
 export default function SettingsPage() {
   const { i18n } = useTranslation();
   const [role, setRole] = useState("Estate Officer");
-  const [location, setLocation] = useState("Pitigala Silanka");
+  const [location, setLocation] = useState("Pitigala Sri Lanka");
 
   const [alerts, setAlerts] = useState({
     disease: true,

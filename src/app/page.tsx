@@ -28,7 +28,7 @@ export default function OverviewPage() {
     <div>
       <SectionHeader
         title="Estate Overview"
-        subtitle="Athukorala Tea Factory — Pitigala Silanka · last 12 months"
+        subtitle="Athukorala Tea Factory — Pitigala Sri Lanka · last 12 months"
       />
 
       <DemoDataBanner />

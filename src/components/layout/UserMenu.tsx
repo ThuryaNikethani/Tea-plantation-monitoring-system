@@ -33,7 +33,7 @@ export default function UserMenu() {
         <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-soft)]">
           <div className="px-3.5 py-3">
             <p className="text-sm font-semibold text-foreground">Estate Officer</p>
-            <p className="text-xs text-foreground-muted">Pitigala Silanka</p>
+            <p className="text-xs text-foreground-muted">Pitigala Sri Lanka</p>
           </div>
           <div className="border-t border-border py-1.5">
             <button

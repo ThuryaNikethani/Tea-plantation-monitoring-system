@@ -27,7 +27,7 @@ export default function LoginPage() {
         <div className="flex flex-col items-center text-center">
           <Image src="/logo/logo.png" alt="Athukorala Group (PVT) LTD." width={56} height={56} className="h-14 w-14 rounded-full object-contain" />
           <h1 className="mt-3 text-base font-bold text-foreground">Athukorala Group (PVT) LTD.</h1>
-          <p className="text-xs text-foreground-muted">Pitigala Silanka</p>
+          <p className="text-xs text-foreground-muted">Pitigala Sri Lanka</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">

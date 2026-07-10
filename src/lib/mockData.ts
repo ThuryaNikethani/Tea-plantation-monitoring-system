@@ -36,7 +36,7 @@ export interface Region {
 }
 
 export const regions: Region[] = [
-  { id: "pitigala", name: "Pitigala Silanka Estate", district: "Galle", zone: "Low-grown", lat: 6.2265, lng: 80.3320, risk: "Medium", diseaseActivity: 34, rainfall7d: 112 },
+  { id: "pitigala", name: "Pitigala Sri Lanka Estate", district: "Galle", zone: "Low-grown", lat: 6.2265, lng: 80.3320, risk: "Medium", diseaseActivity: 34, rainfall7d: 112 },
   { id: "elpitiya", name: "Elpitiya Division", district: "Galle", zone: "Low-grown", lat: 6.2870, lng: 80.1660, risk: "Low", diseaseActivity: 18, rainfall7d: 74 },
   { id: "neluwa", name: "Neluwa Estate", district: "Galle", zone: "Mid-grown", lat: 6.3230, lng: 80.4560, risk: "High", diseaseActivity: 52, rainfall7d: 168 },
   { id: "deniyaya", name: "Deniyaya Estate", district: "Matara", zone: "Mid-grown", lat: 6.3400, lng: 80.5470, risk: "Medium", diseaseActivity: 29, rainfall7d: 96 },
@@ -56,7 +56,7 @@ export interface AppNotification {
 export const notifications: AppNotification[] = [
   { id: "n1", type: "disease", title: "High disease risk — Neluwa Estate", message: "Red Leaf Spot activity up 18% this week amid sustained humidity above 85%.", time: "2h ago", severity: "danger" },
   { id: "n2", type: "weather", title: "Heavy rainfall alert", message: "112mm rainfall expected over the next 48 hours across Galle low-grown blocks.", time: "5h ago", severity: "warning" },
-  { id: "n3", type: "fertilizer", title: "Fertilizer application due", message: "Block C2 (Pitigala Silanka) is due for its scheduled NPK top-dressing.", time: "1d ago", severity: "info" },
+  { id: "n3", type: "fertilizer", title: "Fertilizer application due", message: "Block C2 (Pitigala Sri Lanka) is due for its scheduled NPK top-dressing.", time: "1d ago", severity: "info" },
   { id: "n4", type: "harvest", title: "Optimal harvest window", message: "Weather and shoot maturity indicate an ideal plucking window in the next 3 days.", time: "1d ago", severity: "info" },
   { id: "n5", type: "disease", title: "Anthracnose detected", message: "Field scan flagged 4 new Anthracnose cases in Block A1.", time: "2d ago", severity: "warning" },
 ];

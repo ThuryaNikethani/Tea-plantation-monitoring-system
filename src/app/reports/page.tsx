@@ -16,7 +16,7 @@ async function generateReport(title: string) {
   doc.rect(0, 0, 210, 28, "F");
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
-  doc.text("Athukorala Tea Factory — Pitigala Silanka", 14, 12);
+  doc.text("Athukorala Tea Factory — Pitigala Sri Lanka", 14, 12);
   doc.setFontSize(11);
   doc.text(title, 14, 20);
 

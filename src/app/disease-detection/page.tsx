@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { FiUploadCloud, FiImage, FiLoader, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
+import { FiUploadCloud, FiImage, FiLoader, FiCheckCircle, FiAlertCircle, FiActivity } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
@@ -81,6 +81,7 @@ export default function DiseaseDetectionPage() {
 
   const guide = result ? treatmentGuide.find((g) => g.disease === result.disease) : undefined;
   const guideSlug = result ? diseaseKeyMap[result.disease] : undefined;
+  const nitrogenLevel = result ? (result.isHealthy ? "adequate" : "low") : null;
 
   return (
     <div>
@@ -199,6 +200,24 @@ export default function DiseaseDetectionPage() {
                     style={{ width: `${result.confidence}%` }}
                   />
                 </div>
+
+                {nitrogenLevel && (
+                  <div className="mt-5 rounded-xl bg-surface-muted p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-foreground-muted">
+                        <FiActivity size={13} /> {t("disease.nitrogenLevel")}
+                      </p>
+                      <Badge variant={nitrogenLevel === "adequate" ? "success" : "warning"}>
+                        {nitrogenLevel === "adequate" ? t("disease.nitrogenAdequate") : t("common.low")}
+                      </Badge>
+                    </div>
+                    <p className="mt-2 text-sm font-semibold text-foreground">{t("disease.nitrogenSolution")}</p>
+                    <p className="text-sm text-foreground-muted">
+                      {nitrogenLevel === "adequate" ? t("disease.nitrogenSolutionAdequate") : t("disease.nitrogenSolutionLow")}
+                    </p>
+                    <p className="mt-2 text-xs text-foreground-muted/70">{t("disease.nitrogenEstimateNote")}</p>
+                  </div>
+                )}
 
                 {guide && guideSlug ? (
                   <div className="mt-5 space-y-3 text-sm">

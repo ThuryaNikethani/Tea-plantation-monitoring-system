@@ -122,6 +122,12 @@ const resources = {
         detectedSuffix: "detected",
         predictionFailed: "Prediction failed",
         couldNotReach: "Could not reach detection service",
+        nitrogenLevel: "Nitrogen Level",
+        nitrogenEstimateNote: "Estimated from visual analysis — not a substitute for soil or leaf lab testing.",
+        nitrogenSolution: "Suggested Action",
+        nitrogenSolutionAdequate: "Current nitrogen levels appear sufficient. Continue the scheduled fertilizer plan.",
+        nitrogenSolutionLow: "Leaf stress from disease can mimic or worsen nitrogen deficiency. Apply the recommended fertilizer plan and re-assess after the next flush.",
+        nitrogenAdequate: "Adequate",
       },
 
       yieldPred: {
@@ -213,6 +219,10 @@ const resources = {
         quantity: "Quantity",
         applicationSchedule: "Application Schedule",
         toastSuccess: "Fertilizer recommendation ready",
+        pruningCycle: "Pruning Cycle",
+        dolomiteApplication: "Dolomite (Lime) Application",
+        shadeTreeCycle: "Low Shade Tree Cycle",
+        foliarApplication: "Foliar Application",
       },
 
       treatment: {
@@ -406,21 +416,101 @@ const resources = {
           name: "Urea-based Young Tea Mixture",
           schedule: "Every 6 weeks during active growth",
           notes: "Split doses reduce leaching risk on young root systems; avoid application right before heavy rain.",
+          pruning: {
+            title: "Formative Pruning",
+            schedule: "Light formative pruning at 12-18 months; avoid heavy pruning until the frame is established",
+            notes: "Focus on canopy formation rather than yield at this stage.",
+          },
+          dolomite: {
+            title: "Dolomite (Lime) Application",
+            schedule: "500 kg/ha at planting if soil pH is below 4.5, then reassess after 2 years",
+            notes: "Young roots are sensitive to acidity — correcting soil pH early supports healthy establishment.",
+          },
+          shade: {
+            title: "Shade Tree Management",
+            schedule: "Establish shade trees (e.g. Grevillea, Albizia) at 8x8m spacing during planting",
+            notes: "Maintain 30-40% shade to protect young tea from direct sun stress.",
+          },
+          foliar: {
+            title: "Foliar Micronutrient Spray",
+            schedule: "Every 4-6 weeks during active flush",
+            notes: "Foliar zinc and magnesium support rapid canopy establishment in young tea.",
+          },
         },
         rejuvenation: {
           name: "Rejuvenation Mixture with organic compost",
           schedule: "Quarterly, aligned with pruning cycle",
           notes: "Higher potassium supports recovery after hard pruning; combine with organic matter for soil structure.",
+          pruning: {
+            title: "Rejuvenation Pruning",
+            schedule: "One hard/collar pruning, followed by 2 light prunings over the next 3 years",
+            notes: "Removes unproductive wood and stimulates vigorous new growth.",
+          },
+          dolomite: {
+            title: "Dolomite (Lime) Application",
+            schedule: "750 kg/ha immediately after hard pruning",
+            notes: "Rejuvenation stresses the root system — correcting soil pH aids faster recovery.",
+          },
+          shade: {
+            title: "Shade Tree Management",
+            schedule: "Prune back shade trees to 50% canopy immediately after hard pruning",
+            notes: "Extra light speeds up recovery of newly pruned bushes.",
+          },
+          foliar: {
+            title: "Foliar Micronutrient Spray",
+            schedule: "Monthly for the first 6 months after pruning",
+            notes: "Supports rapid canopy rebuilding after hard pruning stress.",
+          },
         },
         podzolic: {
           name: "Mature Tea Mixture (acid soil variant)",
           schedule: "4 rounds/year — Jan, Apr, Jul, Oct",
           notes: "Podzolic soils are prone to nutrient leaching — apply in split rounds and monitor soil pH annually.",
+          pruning: {
+            title: "Medium Pruning",
+            schedule: "Every 3-4 years, cutting height approximately 45-60cm",
+            notes: "Standard cycle for mature bushes to maintain plucking table height.",
+          },
+          dolomite: {
+            title: "Dolomite (Lime) Application",
+            schedule: "600 kg/ha annually, split into 2 rounds",
+            notes: "Podzolic soils are naturally acidic — regular liming prevents aluminium toxicity and nutrient lock-up.",
+          },
+          shade: {
+            title: "Shade Tree Management",
+            schedule: "Lop shade trees annually before the main flush season",
+            notes: "Balances light for photosynthesis while reducing soil erosion risk on podzolic soils.",
+          },
+          foliar: {
+            title: "Foliar Micronutrient Spray",
+            schedule: "Every 8 weeks during peak growth season",
+            notes: "Compensates for micronutrient lock-up common in acidic podzolic soils.",
+          },
         },
         standard: {
           name: "Standard Mature Tea Mixture",
           schedule: "4 rounds/year — Jan, Apr, Jul, Oct",
           notes: "Suitable for {{variety}} on {{soil}} soils at mature growth stage.",
+          pruning: {
+            title: "Medium Pruning",
+            schedule: "Every 3-4 years, cutting height approximately 45-60cm",
+            notes: "Standard cycle for mature bushes to maintain plucking table height.",
+          },
+          dolomite: {
+            title: "Dolomite (Lime) Application",
+            schedule: "400 kg/ha every 2-3 years based on soil pH test",
+            notes: "Maintains optimal soil pH (4.5-5.5) for nutrient uptake.",
+          },
+          shade: {
+            title: "Shade Tree Management",
+            schedule: "Lop shade trees annually before the main flush season",
+            notes: "Maintain 30-40% shade cover for balanced photosynthesis and moisture retention.",
+          },
+          foliar: {
+            title: "Foliar Micronutrient Spray",
+            schedule: "Every 8-10 weeks during peak growth season",
+            notes: "Supplements soil-applied fertilizer with fast-acting micronutrients.",
+          },
         },
       },
 
@@ -565,6 +655,12 @@ const resources = {
         detectedSuffix: "හඳුනාගන්නා ලදී",
         predictionFailed: "පුරෝකථනය අසාර්ථක විය",
         couldNotReach: "හඳුනාගැනීමේ සේවාවට සම්බන්ධ විය නොහැකි විය",
+        nitrogenLevel: "නයිට්‍රජන් මට්ටම",
+        nitrogenEstimateNote: "දෘශ්‍ය විශ්ලේෂණයෙන් ඇස්තමේන්තු කර ඇත — පස් හෝ පත්‍ර රසායනාගාර පරීක්ෂණයකට ආදේශකයක් නොවේ.",
+        nitrogenSolution: "නිර්දේශිත ක්‍රියාමාර්ගය",
+        nitrogenSolutionAdequate: "වත්මන් නයිට්‍රජන් මට්ටම ප්‍රමාණවත් බව පෙනේ. නියමිත පොහොර සැලැස්ම දිගටම කරගෙන යන්න.",
+        nitrogenSolutionLow: "රෝගයෙන් ඇතිවන පත්‍ර ආතතිය නයිට්‍රජන් ඌනතාවයට සමාන විය හැක හෝ එය තවත් උග්‍ර කළ හැක. නිර්දේශිත පොහොර සැලැස්ම යොදා ඊළඟ අංකුර සෑදීමෙන් පසු නැවත තක්සේරු කරන්න.",
+        nitrogenAdequate: "ප්‍රමාණවත්",
       },
 
       yieldPred: {
@@ -656,6 +752,10 @@ const resources = {
         quantity: "ප්‍රමාණය",
         applicationSchedule: "යෙදීමේ කාලසටහන",
         toastSuccess: "පොහොර නිර්දේශය සූදානම්",
+        pruningCycle: "කප්පාදු චක්‍රය",
+        dolomiteApplication: "ඩොලමයිට් (හුණු) යෙදීම",
+        shadeTreeCycle: "අඩු සෙවන ගස් චක්‍රය",
+        foliarApplication: "පත්‍ර පොහොර ඉසීම",
       },
 
       treatment: {
@@ -849,21 +949,101 @@ const resources = {
           name: "යූරියා-පාදක තරුණ තේ මිශ්‍රණය",
           schedule: "ක්‍රියාකාරී වර්ධනය අතරතුර සති 6කට වරක්",
           notes: "බෙදූ මාත්‍රා තරුණ මූල පද්ධති වල කාන්දු අවදානම අඩු කරයි; දැඩි වර්ෂාවට පෙර යෙදීමෙන් වළකින්න.",
+          pruning: {
+            title: "හැඩගැස්වීමේ කප්පාදුව",
+            schedule: "මාස 12-18 දී සැහැල්ලු හැඩගැස්වීමේ කප්පාදුව; රාමුව ස්ථාපිත වන තෙක් දැඩි කප්පාදුවෙන් වළකින්න",
+            notes: "මෙම අවධියේදී අස්වැන්නට වඩා කුඩි සෑදීම කෙරෙහි අවධානය යොමු කරන්න.",
+          },
+          dolomite: {
+            title: "ඩොලමයිට් (හුණු) යෙදීම",
+            schedule: "පස pH 4.5ට අඩු නම් සිටුවීමේදී hectare 500kg, පසුව වසර 2කින් නැවත තක්සේරු කරන්න",
+            notes: "තරුණ මුල් අම්ලතාවයට සංවේදීය — ආරම්භයේදීම පස් pH නිවැරදි කිරීම නිරෝගී ස්ථාපනයට සහාය වේ.",
+          },
+          shade: {
+            title: "සෙවන ගස් කළමනාකරණය",
+            schedule: "සිටුවීමේදී මීටර් 8x8 පරතරයකින් සෙවන ගස් (උදා: ග්‍රෙවීලියා, ඇල්බීසියා) ස්ථාපිත කරන්න",
+            notes: "සෘජු අව්ව ආතතියෙන් තරුණ තේ ආරක්ෂා කිරීමට 30-40% සෙවනක් පවත්වා ගන්න.",
+          },
+          foliar: {
+            title: "පත්‍ර පොහොර ඉසීම",
+            schedule: "ක්‍රියාකාරී අංකුර සෑදීම අතරතුර සති 4-6කට වරක්",
+            notes: "පත්‍ර සින්ක් සහ මැග්නීසියම් තරුණ තේ වල වේගවත් කුඩි සෑදීමට සහාය වේ.",
+          },
         },
         rejuvenation: {
           name: "කාබනික කොම්පෝස්ට් සහිත පුනර්ජීවන මිශ්‍රණය",
           schedule: "කාර්තුමය වශයෙන්, කප්පාදු චක්‍රයට අනුකූලව",
           notes: "ඉහළ පොටෑසියම් දැඩි කප්පාදුවෙන් පසු සුවවීමට සහාය වේ; පස් ව්‍යුහය සඳහා කාබනික ද්‍රව්‍ය සමඟ ඒකාබද්ධ කරන්න.",
+          pruning: {
+            title: "පුනර්ජීවන කප්පාදුව",
+            schedule: "එක් දැඩි කප්පාදුවක්, පසුව ඉදිරි වසර 3 තුළ සැහැල්ලු කප්පාදු 2ක්",
+            notes: "අනුත්පාදක දැව ඉවත් කර නැවුම් වර්ධනයට උත්තේජනය කරයි.",
+          },
+          dolomite: {
+            title: "ඩොලමයිට් (හුණු) යෙදීම",
+            schedule: "දැඩි කප්පාදුවෙන් වහාම පසුව hectare 750kg",
+            notes: "පුනර්ජීවනය මූල පද්ධතියට ආතතියක් ඇති කරයි — පස් pH නිවැරදි කිරීම වේගවත් සුවවීමට උපකාරී වේ.",
+          },
+          shade: {
+            title: "සෙවන ගස් කළමනාකරණය",
+            schedule: "දැඩි කප්පාදුවෙන් වහාම පසුව සෙවන ගස් 50%ක් දක්වා කප්පාදු කරන්න",
+            notes: "අමතර එළිය අලුතින් කප්පාදු කළ පඳුරු වල සුවවීම වේගවත් කරයි.",
+          },
+          foliar: {
+            title: "පත්‍ර පොහොර ඉසීම",
+            schedule: "කප්පාදුවෙන් පසු පළමු මාස 6 සඳහා මාසිකව",
+            notes: "දැඩි කප්පාදු ආතතියෙන් පසු වේගවත් කුඩි නැවත සෑදීමට සහාය වේ.",
+          },
         },
         podzolic: {
           name: "පරිණත තේ මිශ්‍රණය (අම්ල පස් වර්ගය)",
           schedule: "වර්ෂයකට වට 4ක් — ජනවාරි, අප්‍රේල්, ජූලි, ඔක්තෝබර්",
           notes: "පොඩ්සොලික් පස් පෝෂක කාන්දුවීමට ගොදුරු වේ — බෙදූ වට වශයෙන් යොදා වාර්ෂිකව පස් pH නිරීක්ෂණය කරන්න.",
+          pruning: {
+            title: "මධ්‍යම කප්පාදුව",
+            schedule: "වසර 3-4කට වරක්, කැපුම් උස සෙ.මී. 45-60ක් පමණ",
+            notes: "නෙළුම් මේසයේ උස පවත්වා ගැනීමට පරිණත පඳුරු සඳහා සම්මත චක්‍රය.",
+          },
+          dolomite: {
+            title: "ඩොලමයිට් (හුණු) යෙදීම",
+            schedule: "වාර්ෂිකව hectare 600kg, වට 2කට බෙදා",
+            notes: "පොඩ්සොලික් පස් ස්වභාවිකවම අම්ලික වේ — නිරන්තර හුණු යෙදීම ඇලුමිනියම් විෂ සහිත බව සහ පෝෂක අවහිරතාවය වළක්වයි.",
+          },
+          shade: {
+            title: "සෙවන ගස් කළමනාකරණය",
+            schedule: "ප්‍රධාන අංකුර සමය පෙර වාර්ෂිකව සෙවන ගස් කප්පාදු කරන්න",
+            notes: "පොඩ්සොලික් පස් මත පස ඛාදනය අවදානම අඩු කරමින් ප්‍රභාසංස්ලේෂණය සඳහා එළිය සමතුලිත කරයි.",
+          },
+          foliar: {
+            title: "පත්‍ර පොහොර ඉසීම",
+            schedule: "උච්ච වර්ධන සමයේ සති 8කට වරක්",
+            notes: "අම්ලික පොඩ්සොලික් පස් වල සුලභ පෝෂක අවහිරතාවය සඳහා වන්දි ගෙවයි.",
+          },
         },
         standard: {
           name: "සම්මත පරිණත තේ මිශ්‍රණය",
           schedule: "වර්ෂයකට වට 4ක් — ජනවාරි, අප්‍රේල්, ජූලි, ඔක්තෝබර්",
           notes: "පරිණත වර්ධන අවධියේ {{soil}} පස් මත {{variety}} සඳහා සුදුසුය.",
+          pruning: {
+            title: "මධ්‍යම කප්පාදුව",
+            schedule: "වසර 3-4කට වරක්, කැපුම් උස සෙ.මී. 45-60ක් පමණ",
+            notes: "නෙළුම් මේසයේ උස පවත්වා ගැනීමට පරිණත පඳුරු සඳහා සම්මත චක්‍රය.",
+          },
+          dolomite: {
+            title: "ඩොලමයිට් (හුණු) යෙදීම",
+            schedule: "පස් pH පරීක්ෂණය අනුව වසර 2-3කට වරක් hectare 400kg",
+            notes: "පෝෂක අවශෝෂණය සඳහා ප්‍රශස්ත පස් pH (4.5-5.5) පවත්වා ගනී.",
+          },
+          shade: {
+            title: "සෙවන ගස් කළමනාකරණය",
+            schedule: "ප්‍රධාන අංකුර සමය පෙර වාර්ෂිකව සෙවන ගස් කප්පාදු කරන්න",
+            notes: "සමතුලිත ප්‍රභාසංස්ලේෂණය සහ තෙතමනය රැඳවීම සඳහා 30-40% සෙවන ආවරණයක් පවත්වා ගන්න.",
+          },
+          foliar: {
+            title: "පත්‍ර පොහොර ඉසීම",
+            schedule: "උච්ච වර්ධන සමයේ සති 8-10කට වරක්",
+            notes: "පසට යෙදූ පොහොරට වේගවත් ක්‍රියාකාරී ක්ෂුද්‍ර පෝෂක එකතු කරයි.",
+          },
         },
       },
 
@@ -1008,6 +1188,12 @@ const resources = {
         detectedSuffix: "கண்டறியப்பட்டது",
         predictionFailed: "முன்னறிவிப்பு தோல்வியடைந்தது",
         couldNotReach: "கண்டறிதல் சேவையை அணுக முடியவில்லை",
+        nitrogenLevel: "நைட்ரஜன் அளவு",
+        nitrogenEstimateNote: "காட்சி பகுப்பாய்வில் இருந்து மதிப்பிடப்பட்டது — மண் அல்லது இலை ஆய்வக சோதனைக்கு மாற்றாக இல்லை.",
+        nitrogenSolution: "பரிந்துரைக்கப்பட்ட நடவடிக்கை",
+        nitrogenSolutionAdequate: "தற்போதைய நைட்ரஜன் அளவுகள் போதுமானதாகத் தெரிகிறது. திட்டமிடப்பட்ட உர திட்டத்தைத் தொடரவும்.",
+        nitrogenSolutionLow: "நோயினால் ஏற்படும் இலை அழுத்தம் நைட்ரஜன் குறைபாட்டைப் போல் தோன்றலாம் அல்லது அதை மோசமாக்கலாம். பரிந்துரைக்கப்பட்ட உர திட்டத்தைப் பயன்படுத்தி அடுத்த தளிரிற்குப் பிறகு மீண்டும் மதிப்பிடவும்.",
+        nitrogenAdequate: "போதுமானது",
       },
 
       yieldPred: {
@@ -1099,6 +1285,10 @@ const resources = {
         quantity: "அளவு",
         applicationSchedule: "பயன்பாட்டு அட்டவணை",
         toastSuccess: "உர பரிந்துரை தயார்",
+        pruningCycle: "கத்தரிப்பு சுழற்சி",
+        dolomiteApplication: "டோலமைட் (சுண்ணாம்பு) பயன்பாடு",
+        shadeTreeCycle: "குறைந்த நிழல் மர சுழற்சி",
+        foliarApplication: "இலை வழி உர தெளிப்பு",
       },
 
       treatment: {
@@ -1292,21 +1482,101 @@ const resources = {
           name: "யூரியா-அடிப்படையிலான இளம் தேயிலை கலவை",
           schedule: "செயலில் வளர்ச்சியின் போது ஒவ்வொரு 6 வாரங்களுக்கும்",
           notes: "பிரிக்கப்பட்ட அளவுகள் இளம் வேர் அமைப்புகளில் கசிவு இடரை குறைக்கும்; கனமழைக்கு முன் பயன்படுத்துவதைத் தவிர்க்கவும்.",
+          pruning: {
+            title: "வடிவமைப்பு கத்தரிப்பு",
+            schedule: "12-18 மாதங்களில் இலேசான வடிவமைப்பு கத்தரிப்பு; கட்டமைப்பு நிறுவப்படும் வரை கடுமையான கத்தரிப்பைத் தவிர்க்கவும்",
+            notes: "இந்த நிலையில் விளைச்சலை விட மேலாவரணம் உருவாக்கத்தில் கவனம் செலுத்தவும்.",
+          },
+          dolomite: {
+            title: "டோலமைட் (சுண்ணாம்பு) பயன்பாடு",
+            schedule: "மண் pH 4.5க்கு கீழ் இருந்தால் நடவின் போது ஹெக்டேருக்கு 500kg, பின்னர் 2 ஆண்டுகளுக்குப் பிறகு மீண்டும் மதிப்பீடு செய்யவும்",
+            notes: "இளம் வேர்கள் அமிலத்தன்மைக்கு உணர்திறன் கொண்டவை — ஆரம்பத்திலேயே மண் pH ஐ சரிசெய்வது ஆரோக்கியமான நிறுவலுக்கு உதவுகிறது.",
+          },
+          shade: {
+            title: "நிழல் மர மேலாண்மை",
+            schedule: "நடவின் போது 8x8மீ இடைவெளியில் நிழல் மரங்களை (எ.கா. கிரெவில்லியா, அல்பீசியா) நிறுவவும்",
+            notes: "நேரடி வெயில் அழுத்தத்திலிருந்து இளம் தேயிலையை பாதுகாக்க 30-40% நிழலை பராமரிக்கவும்.",
+          },
+          foliar: {
+            title: "இலை வழி நுண்ணூட்ட தெளிப்பு",
+            schedule: "செயலில் தளிர் காலத்தில் ஒவ்வொரு 4-6 வாரங்களுக்கும்",
+            notes: "இலை வழி துத்தநாகம் மற்றும் மெக்னீசியம் இளம் தேயிலையில் விரைவான மேலாவரண நிறுவலுக்கு உதவுகிறது.",
+          },
         },
         rejuvenation: {
           name: "கரிம உரத்துடன் புத்துயிர் கலவை",
           schedule: "காலாண்டு வாரியாக, கத்தரிப்பு சுழற்சிக்கு ஏற்ப",
           notes: "அதிக பொட்டாசியம் கடுமையான கத்தரிப்புக்குப் பிறகு மீட்சிக்கு உதவுகிறது; மண் அமைப்புக்காக கரிம பொருட்களுடன் இணைக்கவும்.",
+          pruning: {
+            title: "புத்துயிர் கத்தரிப்பு",
+            schedule: "ஒரு கடுமையான/காலர் கத்தரிப்பு, அடுத்த 3 ஆண்டுகளில் 2 இலேசான கத்தரிப்புகள்",
+            notes: "பயனற்ற மரத்தை அகற்றி வலுவான புதிய வளர்ச்சியைத் தூண்டுகிறது.",
+          },
+          dolomite: {
+            title: "டோலமைட் (சுண்ணாம்பு) பயன்பாடு",
+            schedule: "கடுமையான கத்தரிப்புக்குப் பிறகு உடனடியாக ஹெக்டேருக்கு 750kg",
+            notes: "புத்துயிர் பெறுதல் வேர் அமைப்பை அழுத்தத்திற்கு உட்படுத்துகிறது — மண் pH ஐ சரிசெய்வது விரைவான மீட்சிக்கு உதவுகிறது.",
+          },
+          shade: {
+            title: "நிழல் மர மேலாண்மை",
+            schedule: "கடுமையான கத்தரிப்புக்குப் பிறகு உடனடியாக நிழல் மரங்களை 50% மேலாவரணமாக கத்தரிக்கவும்",
+            notes: "கூடுதல் ஒளி புதிதாக கத்தரிக்கப்பட்ட புதர்களின் மீட்சியை விரைவுபடுத்துகிறது.",
+          },
+          foliar: {
+            title: "இலை வழி நுண்ணூட்ட தெளிப்பு",
+            schedule: "கத்தரிப்புக்குப் பிறகு முதல் 6 மாதங்களுக்கு மாதந்தோறும்",
+            notes: "கடுமையான கத்தரிப்பு அழுத்தத்திற்குப் பிறகு விரைவான மேலாவரண மறுகட்டமைப்புக்கு உதவுகிறது.",
+          },
         },
         podzolic: {
           name: "முதிர்ந்த தேயிலை கலவை (அமில மண் வகை)",
           schedule: "ஆண்டுக்கு 4 சுற்றுகள் — ஜன, ஏப்ரல், ஜூலை, அக்டோபர்",
           notes: "பாட்சோலிக் மண் ஊட்டச்சத்து கசிவுக்கு ஆளாகும் — பிரிக்கப்பட்ட சுற்றுகளாக பயன்படுத்தி ஆண்டுதோறும் மண் pH ஐ கண்காணிக்கவும்.",
+          pruning: {
+            title: "நடுத்தர கத்தரிப்பு",
+            schedule: "ஒவ்வொரு 3-4 ஆண்டுகளுக்கும், வெட்டு உயரம் தோராயமாக 45-60செமீ",
+            notes: "பறிப்பு மேசை உயரத்தை பராமரிக்க முதிர்ந்த புதர்களுக்கான நிலையான சுழற்சி.",
+          },
+          dolomite: {
+            title: "டோலமைட் (சுண்ணாம்பு) பயன்பாடு",
+            schedule: "ஆண்டுதோறும் ஹெக்டேருக்கு 600kg, 2 சுற்றுகளாக பிரிக்கப்பட்டது",
+            notes: "பாட்சோலிக் மண் இயற்கையாகவே அமிலத்தன்மை கொண்டது — வழக்கமான சுண்ணாம்பு இடுதல் அலுமினியம் நச்சுத்தன்மை மற்றும் ஊட்டச்சத்து பூட்டுதலைத் தடுக்கிறது.",
+          },
+          shade: {
+            title: "நிழல் மர மேலாண்மை",
+            schedule: "முதன்மை தளிர் பருவத்திற்கு முன் ஆண்டுதோறும் நிழல் மரங்களை கிளை நறுக்கவும்",
+            notes: "பாட்சோலிக் மண்ணில் மண் அரிப்பு இடரை குறைத்து ஒளிச்சேர்க்கைக்கு ஒளியை சமநிலைப்படுத்துகிறது.",
+          },
+          foliar: {
+            title: "இலை வழி நுண்ணூட்ட தெளிப்பு",
+            schedule: "உச்ச வளர்ச்சி பருவத்தில் ஒவ்வொரு 8 வாரங்களுக்கும்",
+            notes: "அமில பாட்சோலிக் மண்ணில் பொதுவான நுண்ணூட்டச் சத்து பூட்டுதலை ஈடுசெய்கிறது.",
+          },
         },
         standard: {
           name: "நிலையான முதிர்ந்த தேயிலை கலவை",
           schedule: "ஆண்டுக்கு 4 சுற்றுகள் — ஜன, ஏப்ரல், ஜூலை, அக்டோபர்",
           notes: "முதிர்ந்த வளர்ச்சி நிலையில் {{soil}} மண்ணில் {{variety}}க்கு ஏற்றது.",
+          pruning: {
+            title: "நடுத்தர கத்தரிப்பு",
+            schedule: "ஒவ்வொரு 3-4 ஆண்டுகளுக்கும், வெட்டு உயரம் தோராயமாக 45-60செமீ",
+            notes: "பறிப்பு மேசை உயரத்தை பராமரிக்க முதிர்ந்த புதர்களுக்கான நிலையான சுழற்சி.",
+          },
+          dolomite: {
+            title: "டோலமைட் (சுண்ணாம்பு) பயன்பாடு",
+            schedule: "மண் pH சோதனையின் அடிப்படையில் ஒவ்வொரு 2-3 ஆண்டுகளுக்கும் ஹெக்டேருக்கு 400kg",
+            notes: "ஊட்டச்சத்து உறிஞ்சுதலுக்கு உகந்த மண் pH (4.5-5.5) ஐ பராமரிக்கிறது.",
+          },
+          shade: {
+            title: "நிழல் மர மேலாண்மை",
+            schedule: "முதன்மை தளிர் பருவத்திற்கு முன் ஆண்டுதோறும் நிழல் மரங்களை கிளை நறுக்கவும்",
+            notes: "சமச்சீர் ஒளிச்சேர்க்கை மற்றும் ஈரப்பத தேக்கத்திற்கு 30-40% நிழல் மூடியை பராமரிக்கவும்.",
+          },
+          foliar: {
+            title: "இலை வழி நுண்ணூட்ட தெளிப்பு",
+            schedule: "உச்ச வளர்ச்சி பருவத்தில் ஒவ்வொரு 8-10 வாரங்களுக்கும்",
+            notes: "மண்ணில் பயன்படுத்தப்படும் உரத்துடன் வேகமாக செயல்படும் நுண்ணூட்டச்சத்துக்களை சேர்க்கிறது.",
+          },
         },
       },
 

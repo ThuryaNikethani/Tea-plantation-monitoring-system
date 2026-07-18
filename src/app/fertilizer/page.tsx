@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { FiDroplet, FiCalendar } from "react-icons/fi";
+import { FiDroplet, FiCalendar, FiScissors, FiSun } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -132,11 +132,67 @@ export default function FertilizerPage() {
                 <p className="mt-4 text-sm text-foreground-muted">
                   {t(`fertilizerPlans.${rec.planKey}.notes`, { variety, soil: t(`soilTypes.${soilTypeKeyMap[soilType]}`).toLowerCase() })}
                 </p>
+
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <PracticeCard
+                    icon={FiScissors}
+                    sectionLabel={t("fertilizer.pruningCycle")}
+                    title={t(`fertilizerPlans.${rec.planKey}.pruning.title`)}
+                    schedule={t(`fertilizerPlans.${rec.planKey}.pruning.schedule`)}
+                    notes={t(`fertilizerPlans.${rec.planKey}.pruning.notes`)}
+                  />
+                  <PracticeCard
+                    icon={FiDroplet}
+                    sectionLabel={t("fertilizer.dolomiteApplication")}
+                    title={t(`fertilizerPlans.${rec.planKey}.dolomite.title`)}
+                    schedule={t(`fertilizerPlans.${rec.planKey}.dolomite.schedule`)}
+                    notes={t(`fertilizerPlans.${rec.planKey}.dolomite.notes`)}
+                  />
+                  <PracticeCard
+                    icon={FiSun}
+                    sectionLabel={t("fertilizer.shadeTreeCycle")}
+                    title={t(`fertilizerPlans.${rec.planKey}.shade.title`)}
+                    schedule={t(`fertilizerPlans.${rec.planKey}.shade.schedule`)}
+                    notes={t(`fertilizerPlans.${rec.planKey}.shade.notes`)}
+                  />
+                  <PracticeCard
+                    icon={FiCalendar}
+                    sectionLabel={t("fertilizer.foliarApplication")}
+                    title={t(`fertilizerPlans.${rec.planKey}.foliar.title`)}
+                    schedule={t(`fertilizerPlans.${rec.planKey}.foliar.schedule`)}
+                    notes={t(`fertilizerPlans.${rec.planKey}.foliar.notes`)}
+                  />
+                </div>
               </div>
             )}
           </CardBody>
         </Card>
       </div>
+    </div>
+  );
+}
+
+function PracticeCard({
+  icon: Icon,
+  sectionLabel,
+  title,
+  schedule,
+  notes,
+}: {
+  icon: typeof FiScissors;
+  sectionLabel: string;
+  title: string;
+  schedule: string;
+  notes: string;
+}) {
+  return (
+    <div className="rounded-xl border border-border p-4">
+      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-tea-600">
+        <Icon size={13} /> {sectionLabel}
+      </p>
+      <p className="mt-1.5 text-sm font-bold text-foreground">{title}</p>
+      <p className="mt-1 text-xs font-semibold text-foreground-muted">{schedule}</p>
+      <p className="mt-1.5 text-xs text-foreground-muted">{notes}</p>
     </div>
   );
 }

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { FiActivity } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody } from "@/components/ui/Card";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
@@ -34,7 +33,12 @@ export default function TreatmentPage() {
                     : "text-foreground-muted hover:bg-surface-muted hover:text-foreground"
                 )}
               >
-                <FiActivity size={16} className="shrink-0" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/disease-samples/${diseaseKeyMap[g.disease]}.jpg`}
+                  alt=""
+                  className="h-8 w-8 shrink-0 rounded-lg object-cover"
+                />
                 {t(`diseases.${diseaseKeyMap[g.disease]}`)}
               </button>
             ))}
@@ -46,6 +50,14 @@ export default function TreatmentPage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-tea-600">{t("treatment.diseaseLabel")}</p>
               <h3 className="text-xl font-bold text-foreground">{t(`diseases.${slug}`)}</h3>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-border">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/disease-samples/${slug}.jpg`}
+                alt={t(`diseases.${slug}`)}
+                className="h-56 w-full object-cover"
+              />
             </div>
             <InfoBlock label={t("treatment.symptoms")} text={t(`treatmentGuide.${slug}.symptoms`)} />
             <InfoBlock label={t("treatment.recommendedTreatment")} text={t(`treatmentGuide.${slug}.treatment`)} />

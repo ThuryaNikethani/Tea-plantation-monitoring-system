@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { FiUser, FiBell, FiGlobe } from "react-icons/fi";
+import { FiUser, FiBell, FiGlobe, FiMoon, FiHelpCircle } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Toggle } from "@/components/ui/Toggle";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
+import { applyTheme, getStoredTheme } from "@/lib/theme";
+import { replayOnboarding } from "@/lib/onboarding";
 
 const LANGS = [
   { code: "en", label: "English" },
@@ -30,6 +32,18 @@ export default function SettingsPage() {
     fertilizer: true,
     harvest: false,
   });
+
+  const [darkMode, setDarkMode] = useState(false);
+  useEffect(() => {
+    const stored = getStoredTheme();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from localStorage/matchMedia on mount, mirrors I18nProvider's post-mount language sync to avoid a hydration mismatch
+    setDarkMode(stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }, []);
+
+  function handleThemeToggle(checked: boolean) {
+    setDarkMode(checked);
+    applyTheme(checked ? "dark" : "light");
+  }
 
   return (
     <div>
@@ -84,6 +98,35 @@ export default function SettingsPage() {
                 {l.label}
               </button>
             ))}
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div>
+              <h3 className="flex items-center gap-2 font-semibold text-foreground">
+                <FiMoon size={16} className="text-tea-600" /> {t("settings.appearance")}
+              </h3>
+              <p className="text-sm text-foreground-muted">{t("settings.appearanceSubtitle")}</p>
+            </div>
+          </CardHeader>
+          <CardBody className="flex flex-col divide-y divide-border">
+            <div className="flex items-center justify-between gap-4 pb-3.5">
+              <div>
+                <p className="text-sm font-medium text-foreground">{t("settings.darkMode")}</p>
+                <p className="text-xs text-foreground-muted">{t("settings.darkModeDesc")}</p>
+              </div>
+              <Toggle checked={darkMode} onChange={handleThemeToggle} label={t("settings.darkMode")} />
+            </div>
+            <div className="flex items-center justify-between gap-4 pt-3.5">
+              <div>
+                <p className="text-sm font-medium text-foreground">{t("settings.replayTour")}</p>
+                <p className="text-xs text-foreground-muted">{t("settings.replayTourDesc")}</p>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => replayOnboarding()}>
+                <FiHelpCircle size={14} /> {t("settings.replayTour")}
+              </Button>
+            </div>
           </CardBody>
         </Card>
 

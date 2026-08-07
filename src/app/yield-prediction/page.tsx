@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { StatCard } from "@/components/ui/StatCard";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
-import { months, yieldTrend, teaVarieties, regions } from "@/lib/mockData";
+import { VarietyYieldChart } from "@/components/charts/VarietyYieldChart";
+import { months, yieldTrend, previousYearYieldTrend, varietyYield, teaVarieties, regions } from "@/lib/mockData";
 
 interface FormValues {
   region: string;
@@ -117,6 +118,42 @@ export default function YieldPredictionPage() {
               <TrendLineChart labels={months} series={[{ label: t("yieldPred.seriesLabel"), data: yieldTrend, hue: "aqua", fill: true }]} />
             </CardBody>
           </Card>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <div>
+                  <h3 className="font-semibold text-foreground">{t("yieldPred.yoyTitle")}</h3>
+                  <p className="text-sm text-foreground-muted">{t("yieldPred.yoySubtitle")}</p>
+                </div>
+              </CardHeader>
+              <CardBody>
+                <TrendLineChart
+                  labels={months}
+                  series={[
+                    { label: t("yieldPred.currentYear"), data: yieldTrend, hue: "aqua" },
+                    { label: t("yieldPred.previousYear"), data: previousYearYieldTrend, hue: "violet" },
+                  ]}
+                  unit=" kg/ha"
+                />
+              </CardBody>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div>
+                  <h3 className="font-semibold text-foreground">{t("yieldPred.varietyTitle")}</h3>
+                  <p className="text-sm text-foreground-muted">{t("yieldPred.varietySubtitle")}</p>
+                </div>
+              </CardHeader>
+              <CardBody>
+                <VarietyYieldChart
+                  labels={varietyYield.map((v) => v.variety)}
+                  data={varietyYield.map((v) => v.avgYieldKgPerHa)}
+                />
+              </CardBody>
+            </Card>
+          </div>
         </div>
       </div>
     </div>

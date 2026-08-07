@@ -1,12 +1,14 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { FiCheckCircle, FiCloud, FiActivity, FiScissors } from "react-icons/fi";
+import { FiCheckCircle, FiCloud, FiActivity, FiScissors, FiDownload } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { regions, harvestUpcoming } from "@/lib/mockData";
+import { downloadCsv } from "@/lib/exportCsv";
 
 const statusVariant = {
   Optimal: "success",
@@ -48,6 +50,24 @@ export default function HarvestPage() {
         <Card className="xl:col-span-2">
           <CardHeader>
             <h3 className="font-semibold text-foreground">{t("harvest.upcomingRounds")}</h3>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                downloadCsv(
+                  "upcoming_harvest_rounds.csv",
+                  [t("harvest.tableBlock"), t("harvest.tableWindow"), t("harvest.tableStatus"), t("harvest.tableNote")],
+                  harvestUpcoming.map((u) => [
+                    t(`harvestUpcoming.${u.key}.block`),
+                    u.key === "neluwa" ? t("harvest.onHold") : windowFor(u.key),
+                    t(`harvest.${statusKeyMap[u.status]}`),
+                    t(`harvestUpcoming.${u.key}.note`),
+                  ])
+                )
+              }
+            >
+              <FiDownload size={13} /> {t("common.exportCsv")}
+            </Button>
           </CardHeader>
           <CardBody>
             <div className="overflow-x-auto">

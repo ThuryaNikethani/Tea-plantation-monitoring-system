@@ -3,18 +3,38 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { FiUploadCloud, FiImage, FiLoader, FiCheckCircle, FiAlertCircle, FiActivity } from "react-icons/fi";
+import {
+  FiUploadCloud,
+  FiImage,
+  FiLoader,
+  FiCheckCircle,
+  FiAlertCircle,
+  FiActivity,
+  FiCamera,
+  FiDownload,
+  FiX,
+  FiLayers,
+} from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { treatmentGuide, diseaseKeyMap } from "@/lib/mockData";
+import { downloadCsv } from "@/lib/exportCsv";
 
 interface ScanResult {
   disease: string;
   confidence: number;
   severity: "Low" | "Medium" | "High";
   isHealthy: boolean;
+}
+
+interface BatchItem {
+  id: string;
+  file: File;
+  preview: string;
+  result?: ScanResult;
+  failed?: boolean;
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -36,6 +56,7 @@ export default function DiseaseDetectionPage() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback(
     (file: File | undefined) => {
@@ -83,10 +104,104 @@ export default function DiseaseDetectionPage() {
   const guideSlug = result ? diseaseKeyMap[result.disease] : undefined;
   const nitrogenLevel = result ? (result.isHealthy ? "adequate" : "low") : null;
 
+  const [mode, setMode] = useState<"single" | "batch">("single");
+  const [batchItems, setBatchItems] = useState<BatchItem[]>([]);
+  const [batchLoading, setBatchLoading] = useState(false);
+  const [batchProgress, setBatchProgress] = useState({ done: 0, total: 0 });
+  const batchInputRef = useRef<HTMLInputElement>(null);
+
+  const handleBatchFiles = useCallback(
+    (files: FileList | null) => {
+      if (!files || files.length === 0) return;
+      const accepted = Array.from(files).filter((f) => f.type.startsWith("image/"));
+      if (accepted.length === 0) {
+        toast.error(t("disease.pleaseUploadImage"));
+        return;
+      }
+      setBatchItems((prev) => [
+        ...prev,
+        ...accepted.map((file) => ({
+          id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 8)}`,
+          file,
+          preview: URL.createObjectURL(file),
+        })),
+      ]);
+    },
+    [t]
+  );
+
+  function removeBatchItem(id: string) {
+    setBatchItems((prev) => prev.filter((item) => item.id !== id));
+  }
+
+  function clearBatch() {
+    setBatchItems([]);
+    setBatchProgress({ done: 0, total: 0 });
+  }
+
+  async function handleAnalyzeBatch() {
+    if (batchItems.length === 0) return;
+    setBatchLoading(true);
+    setBatchProgress({ done: 0, total: batchItems.length });
+
+    for (let i = 0; i < batchItems.length; i++) {
+      const item = batchItems[i];
+      try {
+        const formData = new FormData();
+        formData.append("file", item.file);
+        const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
+        const scanResult: ScanResult = {
+          disease: data.disease,
+          confidence: data.confidence,
+          severity: data.severity,
+          isHealthy: data.isHealthy,
+        };
+        setBatchItems((prev) => prev.map((b) => (b.id === item.id ? { ...b, result: scanResult, failed: false } : b)));
+      } catch {
+        setBatchItems((prev) => prev.map((b) => (b.id === item.id ? { ...b, failed: true } : b)));
+      }
+      setBatchProgress({ done: i + 1, total: batchItems.length });
+    }
+
+    setBatchLoading(false);
+    toast.success(t("disease.batchComplete"));
+  }
+
+  const batchCompleted = batchItems.filter((b) => b.result);
+  const batchSummary = batchCompleted.reduce<Record<string, number>>((acc, b) => {
+    const key = b.result!.disease;
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {});
+
   return (
     <div>
       <SectionHeader title={t("disease.title")} subtitle={t("disease.subtitle")} />
 
+      <div className="mb-4 inline-flex rounded-xl border border-border bg-surface-muted p-1">
+        <button
+          type="button"
+          onClick={() => setMode("single")}
+          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+            mode === "single" ? "bg-tea-600 text-white" : "text-foreground-muted hover:text-foreground"
+          }`}
+        >
+          <FiImage size={14} /> {t("disease.singleScan")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("batch")}
+          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+            mode === "batch" ? "bg-tea-600 text-white" : "text-foreground-muted hover:text-foreground"
+          }`}
+        >
+          <FiLayers size={14} /> {t("disease.batchScan")}
+        </button>
+      </div>
+
+      {mode === "single" && (
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader>
@@ -117,12 +232,30 @@ export default function DiseaseDetectionPage() {
                   <FiUploadCloud size={32} className="text-tea-500" />
                   <p className="text-sm font-medium text-foreground">{t("disease.dragDrop")}</p>
                   <p className="text-xs text-foreground-muted">{t("disease.browseHint")}</p>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cameraInputRef.current?.click();
+                    }}
+                    className="mt-1 flex items-center gap-1.5 rounded-lg bg-tea-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-tea-700"
+                  >
+                    <FiCamera size={13} /> {t("disease.takePhoto")}
+                  </button>
                 </>
               )}
               <input
                 ref={inputRef}
                 type="file"
                 accept="image/*"
+                className="hidden"
+                onChange={(e) => handleFile(e.target.files?.[0])}
+              />
+              <input
+                ref={cameraInputRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
                 className="hidden"
                 onChange={(e) => handleFile(e.target.files?.[0])}
               />
@@ -244,6 +377,167 @@ export default function DiseaseDetectionPage() {
           </CardBody>
         </Card>
       </div>
+      )}
+
+      {mode === "batch" && (
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <h3 className="font-semibold text-foreground">{t("disease.batchUploadTitle")}</h3>
+          </CardHeader>
+          <CardBody>
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                handleBatchFiles(e.dataTransfer.files);
+              }}
+              onClick={() => batchInputRef.current?.click()}
+              className={`flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+                dragOver ? "border-tea-500 bg-tea-50" : "border-border bg-surface-muted hover:bg-tea-50/60"
+              }`}
+            >
+              <FiUploadCloud size={32} className="text-tea-500" />
+              <p className="text-sm font-medium text-foreground">{t("disease.batchUploadHint")}</p>
+              <p className="text-xs text-foreground-muted">{t("disease.browseHint")}</p>
+              <input
+                ref={batchInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => handleBatchFiles(e.target.files)}
+              />
+            </div>
+
+            {batchItems.length > 0 && (
+              <>
+                <div className="mt-3 flex items-center justify-between text-xs text-foreground-muted">
+                  <span>{t("disease.batchSelected", { count: batchItems.length })}</span>
+                  <button className="font-semibold text-tea-600 hover:underline" onClick={clearBatch}>
+                    {t("disease.clearAll")}
+                  </button>
+                </div>
+                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5">
+                  {batchItems.map((item) => (
+                    <div key={item.id} className="group relative aspect-square overflow-hidden rounded-lg border border-border">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.preview} alt={item.file.name} className="h-full w-full object-cover" />
+                      {item.result && (
+                        <span
+                          className={`absolute bottom-0 left-0 right-0 truncate px-1 py-0.5 text-center text-[9px] font-semibold text-white ${
+                            item.result.isHealthy ? "bg-success/90" : "bg-danger/90"
+                          }`}
+                        >
+                          {t(`diseases.${diseaseKeyMap[item.result.disease]}`)}
+                        </span>
+                      )}
+                      {item.failed && (
+                        <span className="absolute bottom-0 left-0 right-0 truncate bg-danger/90 px-1 py-0.5 text-center text-[9px] font-semibold text-white">
+                          {t("disease.predictionFailed")}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeBatchItem(item.id);
+                        }}
+                        className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                      >
+                        <FiX size={11} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            <Button className="mt-4 w-full" disabled={batchItems.length === 0 || batchLoading} onClick={handleAnalyzeBatch}>
+              {batchLoading ? (
+                <>
+                  <FiLoader className="animate-spin" size={16} />
+                  {t("disease.analyzingBatch", { done: batchProgress.done, total: batchProgress.total })}
+                </>
+              ) : (
+                t("disease.analyzeAllButton")
+              )}
+            </Button>
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div>
+              <h3 className="font-semibold text-foreground">{t("disease.batchSummary")}</h3>
+            </div>
+            {batchCompleted.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  downloadCsv(
+                    "batch_scan_results.csv",
+                    [t("disease.tableFileName"), t("disease.tableResult"), t("disease.tableConfidence"), t("disease.tableSeverity")],
+                    batchCompleted.map((b) => [
+                      b.file.name,
+                      t(`diseases.${diseaseKeyMap[b.result!.disease]}`),
+                      `${b.result!.confidence}%`,
+                      b.result!.isHealthy ? t("disease.healthyBadge") : t(`common.${severityKeyMap[b.result!.severity]}`),
+                    ])
+                  )
+                }
+              >
+                <FiDownload size={13} /> {t("common.exportCsv")}
+              </Button>
+            )}
+          </CardHeader>
+          <CardBody>
+            {batchCompleted.length === 0 && !batchLoading && (
+              <div className="flex h-64 flex-col items-center justify-center gap-2 text-center text-foreground-muted">
+                <FiLayers size={28} />
+                <p className="text-sm">{t("disease.batchEmptyResult")}</p>
+              </div>
+            )}
+            {batchLoading && batchCompleted.length === 0 && (
+              <div className="flex h-64 flex-col items-center justify-center gap-2 text-foreground-muted">
+                <FiLoader className="animate-spin text-tea-500" size={28} />
+                <p className="text-sm">{t("disease.analyzingBatch", { done: batchProgress.done, total: batchProgress.total })}</p>
+              </div>
+            )}
+            {batchCompleted.length > 0 && (
+              <div>
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(batchSummary).map(([disease, count]) => (
+                    <Badge key={disease} variant={disease === "Healthy" ? "success" : "danger"}>
+                      {t(`diseases.${diseaseKeyMap[disease]}`)}: {count}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="mt-4 max-h-64 space-y-2 overflow-y-auto">
+                  {batchCompleted.map((b) => (
+                    <div key={b.id} className="flex items-center justify-between gap-2 rounded-lg bg-surface-muted px-3 py-2 text-xs">
+                      <span className="truncate text-foreground-muted">{b.file.name}</span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="font-medium text-foreground">{t(`diseases.${diseaseKeyMap[b.result!.disease]}`)}</span>
+                        <Badge variant={b.result!.isHealthy ? "success" : riskVariant(b.result!.severity)}>
+                          {b.result!.confidence.toFixed(0)}%
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </CardBody>
+        </Card>
+      </div>
+      )}
 
       <Card className="mt-4">
         <CardHeader>
@@ -251,6 +545,31 @@ export default function DiseaseDetectionPage() {
             <h3 className="font-semibold text-foreground">{t("disease.recentScans")}</h3>
             <p className="text-xs text-foreground-muted">{t("disease.recentScansNote")}</p>
           </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              downloadCsv(
+                "recent_scans.csv",
+                [
+                  t("disease.tableBlock"),
+                  t("disease.tableResult"),
+                  t("disease.tableConfidence"),
+                  t("disease.tableSeverity"),
+                  t("disease.tableDate"),
+                ],
+                history.map((h) => [
+                  h.block,
+                  t(`diseases.${diseaseKeyMap[h.disease]}`),
+                  `${h.confidence}%`,
+                  t(`common.${severityKeyMap[h.severity]}`),
+                  h.date,
+                ])
+              )
+            }
+          >
+            <FiDownload size={13} /> {t("common.exportCsv")}
+          </Button>
         </CardHeader>
         <CardBody>
           <div className="overflow-x-auto">

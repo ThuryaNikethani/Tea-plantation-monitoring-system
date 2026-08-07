@@ -7,6 +7,7 @@ import { FiX } from "react-icons/fi";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 import I18nProvider from "./I18nProvider";
+import OnboardingTour from "./OnboardingTour";
 import { useAuth } from "@/lib/auth";
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -34,6 +35,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <I18nProvider>
+      <OnboardingTour />
       <div className="flex h-screen overflow-hidden">
         <div className="hidden lg:block">
           <Sidebar />

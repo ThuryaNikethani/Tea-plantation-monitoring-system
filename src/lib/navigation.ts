@@ -11,6 +11,8 @@ import {
   FiScissors,
   FiBell,
   FiFileText,
+  FiEye,
+  FiCalendar,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 
@@ -35,7 +37,9 @@ export const navItems: NavItem[] = [
 
   { key: "fertilizer", label: "Fertilizer Plan", href: "/fertilizer", icon: FiDroplet, group: "advise" },
   { key: "treatment", label: "Treatment Guide", href: "/treatment", icon: FiActivity, group: "advise" },
+  { key: "nutrient", label: "Nutrient Analysis", href: "/nutrient-analysis", icon: FiEye, group: "advise" },
 
+  { key: "calendar", label: "Schedule Calendar", href: "/calendar", icon: FiCalendar, group: "manage" },
   { key: "notifications", label: "Notifications", href: "/notifications", icon: FiBell, group: "manage" },
   { key: "reports", label: "Reports", href: "/reports", icon: FiFileText, group: "manage" },
 ];

@@ -1,12 +1,13 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { FiActivity, FiTrendingUp, FiTrendingDown, FiAlertTriangle, FiArrowRight } from "react-icons/fi";
+import { FiActivity, FiTrendingUp, FiTrendingDown, FiAlertTriangle, FiArrowRight, FiDownload } from "react-icons/fi";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { DiseaseDoughnutChart } from "@/components/charts/DiseaseDoughnutChart";
@@ -22,6 +23,7 @@ import {
   riskKeyMap,
 } from "@/lib/mockData";
 import { formatTimeAgo } from "@/lib/formatTimeAgo";
+import { downloadCsv } from "@/lib/exportCsv";
 
 export default function OverviewPage() {
   const { t } = useTranslation();
@@ -155,9 +157,36 @@ export default function OverviewPage() {
             <h3 className="font-semibold text-foreground">{t("overview.regionalRiskTitle")}</h3>
             <p className="text-sm text-foreground-muted">{t("overview.regionalRiskSubtitle")}</p>
           </div>
-          <Link href="/risk-assessment" className="flex items-center gap-1 text-xs font-semibold text-tea-600 hover:underline">
-            {t("overview.fullAssessment")} <FiArrowRight size={12} />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                downloadCsv(
+                  "regional_risk_summary.csv",
+                  [
+                    t("overview.tableRegion"),
+                    t("overview.tableZone"),
+                    t("overview.tableDiseaseActivity"),
+                    t("overview.tableRainfall"),
+                    t("overview.tableRisk"),
+                  ],
+                  regions.map((r) => [
+                    t(`regions.${r.id}.name`),
+                    t(`common.${zoneKeyMap[r.zone]}`),
+                    `${r.diseaseActivity} ${t("common.cases")}`,
+                    `${r.rainfall7d} mm`,
+                    t(`common.${riskKeyMap[r.risk]}`),
+                  ])
+                )
+              }
+            >
+              <FiDownload size={13} /> {t("common.exportCsv")}
+            </Button>
+            <Link href="/risk-assessment" className="flex items-center gap-1 text-xs font-semibold text-tea-600 hover:underline">
+              {t("overview.fullAssessment")} <FiArrowRight size={12} />
+            </Link>
+          </div>
         </CardHeader>
         <CardBody>
           <div className="overflow-x-auto">

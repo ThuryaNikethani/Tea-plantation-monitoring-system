@@ -1,6 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import { useRouter } from "next/navigation";
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
 import { regions, type Region } from "@/lib/mockData";
 
@@ -11,6 +12,7 @@ const riskColor: Record<Region["risk"], string> = {
 };
 
 export default function PlantationMap() {
+  const router = useRouter();
   const center: [number, number] = [6.5, 80.5];
 
   return (
@@ -30,6 +32,7 @@ export default function PlantationMap() {
             fillOpacity: 0.55,
             weight: 2,
           }}
+          eventHandlers={{ click: () => router.push(`/regions/${r.id}`) }}
         >
           <Tooltip direction="top" offset={[0, -6]} opacity={1}>
             <div className="text-xs">

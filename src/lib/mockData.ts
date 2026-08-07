@@ -3,6 +3,16 @@ export const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export const productionTrend = [18200, 17400, 19100, 20300, 21800, 23100, 24500, 23800, 22100, 20900, 19600, 18800];
 export const yieldTrend = [1620, 1580, 1710, 1790, 1860, 1920, 1980, 1940, 1860, 1790, 1700, 1650];
 export const yieldLossTrend = [4.2, 5.1, 3.8, 6.4, 8.1, 5.9, 4.4, 5.2, 7.6, 6.1, 4.9, 5.5];
+export const previousYearYieldTrend = [1510, 1470, 1580, 1650, 1710, 1760, 1810, 1780, 1710, 1650, 1580, 1540];
+
+export const varietyYield: { variety: string; avgYieldKgPerHa: number }[] = [
+  { variety: "TRI 2025", avgYieldKgPerHa: 1780 },
+  { variety: "TRI 2043", avgYieldKgPerHa: 1650 },
+  { variety: "TRI 3055", avgYieldKgPerHa: 1820 },
+  { variety: "DT1", avgYieldKgPerHa: 1590 },
+  { variety: "DN", avgYieldKgPerHa: 1710 },
+  { variety: "CH 13", avgYieldKgPerHa: 1540 },
+];
 
 export const diseaseClasses = [
   { name: "Healthy", count: 412 },

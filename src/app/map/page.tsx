@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody } from "@/components/ui/Card";
@@ -33,13 +34,17 @@ export default function MapPage() {
           <CardBody className="flex flex-col gap-3">
             <h3 className="font-semibold text-foreground">{t("map.divisions")}</h3>
             {regions.map((r) => (
-              <div key={r.id} className="flex items-center justify-between rounded-xl bg-surface-muted p-3">
+              <Link
+                key={r.id}
+                href={`/regions/${r.id}`}
+                className="flex items-center justify-between rounded-xl bg-surface-muted p-3 transition-colors hover:bg-tea-50"
+              >
                 <div>
                   <p className="text-sm font-medium text-foreground">{t(`regions.${r.id}.name`)}</p>
                   <p className="text-xs text-foreground-muted">{t(`regions.${r.id}.district`)} · {t(`common.${zoneKeyMap[r.zone]}`)}</p>
                 </div>
                 <Badge variant={riskVariant(r.risk)}>{t(`common.${riskKeyMap[r.risk]}`)}</Badge>
-              </div>
+              </Link>
             ))}
           </CardBody>
         </Card>

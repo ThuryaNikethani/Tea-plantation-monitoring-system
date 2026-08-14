@@ -11,6 +11,7 @@ import { Toggle } from "@/components/ui/Toggle";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { applyTheme, getStoredTheme } from "@/lib/theme";
 import { replayOnboarding } from "@/lib/onboarding";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const LANGS = [
   { code: "en", label: "English" },
@@ -23,6 +24,7 @@ const inputClass =
 
 export default function SettingsPage() {
   const { t, i18n } = useTranslation();
+  usePageTitle(t("settings.title"));
   const [role, setRole] = useState("Estate Officer");
   const [location, setLocation] = useState("Pitigala Sri Lanka");
 

@@ -9,6 +9,7 @@ import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { RainfallBarChart } from "@/components/charts/RainfallBarChart";
 import { weatherWeekly } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const forecast = [
   { day: "Mon", icon: "🌦️", high: 29, low: 22 },
@@ -20,6 +21,7 @@ const forecast = [
 
 export default function WeatherPage() {
   const { t } = useTranslation();
+  usePageTitle(t("weather.title"));
   return (
     <div>
       <SectionHeader title={t("weather.title")} subtitle={t("weather.subtitle")} />

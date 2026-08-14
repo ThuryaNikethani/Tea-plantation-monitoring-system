@@ -12,6 +12,7 @@ import { StatCard } from "@/components/ui/StatCard";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { months, yieldLossTrend } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 interface FormValues {
   expectedYield: number;
@@ -22,6 +23,7 @@ interface FormValues {
 
 export default function YieldLossPage() {
   const { t } = useTranslation();
+  usePageTitle(t("yieldLoss.title"));
   const { register, handleSubmit } = useForm<FormValues>({
     defaultValues: { expectedYield: 1900, actualYield: 1720, severity: "Medium", pricePerKg: 750 },
   });

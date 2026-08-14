@@ -2,10 +2,11 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { FiMenu, FiBell, FiSearch } from "react-icons/fi";
+import { FiMenu, FiBell } from "react-icons/fi";
 import { navItems } from "@/lib/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import UserMenu from "./UserMenu";
+import SearchBar from "./SearchBar";
 
 export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const pathname = usePathname();
@@ -27,14 +28,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         {current ? t(`nav.${current.key}`) : pathname === "/settings" ? "Settings" : t("nav.overview")}
       </h2>
 
-      <div className="relative ml-0 flex-1 sm:ml-4 sm:max-w-md">
-        <FiSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted" size={16} />
-        <input
-          type="text"
-          placeholder={t("search") ?? ""}
-          className="w-full rounded-xl border border-border bg-surface-muted py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-foreground-muted/70 focus:border-tea-400 focus:outline-none"
-        />
-      </div>
+      <SearchBar />
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />

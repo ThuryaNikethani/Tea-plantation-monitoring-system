@@ -8,6 +8,7 @@ import { Badge, riskVariant } from "@/components/ui/Badge";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { RegionComparisonChart } from "@/components/charts/RegionComparisonChart";
 import { regions, riskKeyMap, zoneKeyMap } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 function FactorBar({ label, value, tone }: { label: string; value: number; tone: "danger" | "info" | "gold" }) {
   const barColor = tone === "danger" ? "bg-danger" : tone === "info" ? "bg-info" : "bg-gold-500";
@@ -26,6 +27,7 @@ function FactorBar({ label, value, tone }: { label: string; value: number; tone:
 
 export default function RiskAssessmentPage() {
   const { t } = useTranslation();
+  usePageTitle(t("risk.title"));
   return (
     <div>
       <SectionHeader title={t("risk.title")} subtitle={t("risk.subtitle")} />

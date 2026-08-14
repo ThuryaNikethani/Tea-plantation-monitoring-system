@@ -8,6 +8,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { calendarEvents, type CalendarEventType } from "@/lib/calendarEvents";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const eventVariant: Record<CalendarEventType, "success" | "tea" | "warning" | "info" | "neutral"> = {
   harvest: "success",
@@ -66,6 +67,7 @@ function getWeekdayLabels(lang: string) {
 
 export default function CalendarPage() {
   const { t, i18n } = useTranslation();
+  usePageTitle(t("calendar.title"));
   const [today, setToday] = useState<Date | null>(null);
   const [viewMonth, setViewMonth] = useState<{ year: number; month: number } | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);

@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody } from "@/components/ui/Card";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { treatmentGuide, diseaseKeyMap } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export default function TreatmentPage() {
   const { t } = useTranslation();
+  usePageTitle(t("treatment.title"));
   const [active, setActive] = useState(treatmentGuide[0].disease);
   const current = treatmentGuide.find((g) => g.disease === active)!;
   const slug = diseaseKeyMap[current.disease];
@@ -33,10 +36,11 @@ export default function TreatmentPage() {
                     : "text-foreground-muted hover:bg-surface-muted hover:text-foreground"
                 )}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={`/disease-samples/${diseaseKeyMap[g.disease]}.jpg`}
                   alt=""
+                  width={32}
+                  height={32}
                   className="h-8 w-8 shrink-0 rounded-lg object-cover"
                 />
                 {t(`diseases.${diseaseKeyMap[g.disease]}`)}
@@ -51,12 +55,12 @@ export default function TreatmentPage() {
               <p className="text-xs font-semibold uppercase tracking-wide text-tea-600">{t("treatment.diseaseLabel")}</p>
               <h3 className="text-xl font-bold text-foreground">{t(`diseases.${slug}`)}</h3>
             </div>
-            <div className="overflow-hidden rounded-xl border border-border">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative h-56 w-full overflow-hidden rounded-xl border border-border">
+              <Image
                 src={`/disease-samples/${slug}.jpg`}
                 alt={t(`diseases.${slug}`)}
-                className="h-56 w-full object-cover"
+                fill
+                className="object-cover"
               />
             </div>
             <InfoBlock label={t("treatment.symptoms")} text={t(`treatmentGuide.${slug}.symptoms`)} />

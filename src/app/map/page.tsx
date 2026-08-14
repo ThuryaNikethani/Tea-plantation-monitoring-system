@@ -8,6 +8,7 @@ import { Card, CardBody } from "@/components/ui/Card";
 import { Badge, riskVariant } from "@/components/ui/Badge";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { regions, riskKeyMap, zoneKeyMap } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const PlantationMap = dynamic(() => import("@/components/map/PlantationMap"), {
   ssr: false,
@@ -18,6 +19,7 @@ const PlantationMap = dynamic(() => import("@/components/map/PlantationMap"), {
 
 export default function MapPage() {
   const { t } = useTranslation();
+  usePageTitle(t("map.title"));
   return (
     <div>
       <SectionHeader title={t("map.title")} subtitle={t("map.subtitle")} />

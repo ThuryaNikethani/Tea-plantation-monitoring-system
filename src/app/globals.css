@@ -166,6 +166,16 @@ body {
   color: var(--tea-900);
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--tea-500);
+  outline-offset: 2px;
+}
+
 .leaflet-container {
   width: 100%;
   height: 100%;

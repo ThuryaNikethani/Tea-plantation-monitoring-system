@@ -8,6 +8,7 @@ import { Card, CardBody } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { reportTypes } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 async function generateReport(title: string, header: string, generatedLabel: string, body: string) {
   const { jsPDF } = await import("jspdf");
@@ -35,6 +36,7 @@ async function generateReport(title: string, header: string, generatedLabel: str
 
 export default function ReportsPage() {
   const { t } = useTranslation();
+  usePageTitle(t("reports.title"));
   return (
     <div>
       <SectionHeader title={t("reports.title")} subtitle={t("reports.subtitle")} />

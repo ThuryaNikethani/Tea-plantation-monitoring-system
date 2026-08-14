@@ -22,6 +22,7 @@ import { Badge, riskVariant } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { treatmentGuide, diseaseKeyMap } from "@/lib/mockData";
 import { downloadCsv } from "@/lib/exportCsv";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 interface ScanResult {
   disease: string;
@@ -51,6 +52,7 @@ const history = [
 
 export default function DiseaseDetectionPage() {
   const { t } = useTranslation();
+  usePageTitle(t("disease.title"));
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -473,6 +475,7 @@ export default function DiseaseDetectionPage() {
                           e.stopPropagation();
                           removeBatchItem(item.id);
                         }}
+                        aria-label={t("disease.remove") ?? "Remove"}
                         className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white opacity-0 transition-opacity group-hover:opacity-100"
                       >
                         <FiX size={11} />

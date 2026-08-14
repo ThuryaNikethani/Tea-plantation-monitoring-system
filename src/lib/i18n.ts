@@ -9,6 +9,9 @@ const resources = {
       brand: "Athukorala Group (PVT) LTD.",
       tagline: "Pitigala Sri Lanka",
       search: "Search plantations, reports, diseases...",
+      searchNoResults: "No results found",
+      searchTreatmentHint: "Disease · Treatment Guide",
+      searchReportHint: "Report · Reports",
       notifications: "Notifications",
       nav: {
         overview: "Overview",
@@ -27,6 +30,17 @@ const resources = {
         reports: "Reports",
       },
       group: { monitor: "Monitor", predict: "Predict", advise: "Advise", manage: "Manage" },
+
+      notFound: {
+        title: "Page Not Found",
+        body: "The page you're looking for doesn't exist or may have been moved.",
+        backHome: "Back to Overview",
+      },
+      errorPage: {
+        title: "Something Went Wrong",
+        body: "An unexpected error occurred. You can try again, or head back to the overview.",
+        tryAgain: "Try Again",
+      },
 
       common: {
         demoPrefix: "Sample data for UI preview.",
@@ -679,6 +693,9 @@ const resources = {
       brand: "Athukorala Group (PVT) LTD.",
       tagline: "පිටිගල ශ්‍රී ලංකා",
       search: "වතු, වාර්තා, රෝග සොයන්න...",
+      searchNoResults: "ප්‍රතිඵල හමු නොවීය",
+      searchTreatmentHint: "රෝගය · ප්‍රතිකාර මාර්ගෝපදේශය",
+      searchReportHint: "වාර්තාව · වාර්තා",
       notifications: "දැනුම්දීම්",
       nav: {
         overview: "දළ විශ්ලේෂණය",
@@ -697,6 +714,17 @@ const resources = {
         reports: "වාර්තා",
       },
       group: { monitor: "නිරීක්ෂණය", predict: "පුරෝකථනය", advise: "උපදෙස්", manage: "කළමනාකරණය" },
+
+      notFound: {
+        title: "පිටුව හමු නොවීය",
+        body: "ඔබ සොයන පිටුව නොපවතී, හෝ එය ගෙන යනු ලැබ ඇති.",
+        backHome: "දළ විශ්ලේෂණයට ආපසු",
+      },
+      errorPage: {
+        title: "යමක් වැරදී ගියේය",
+        body: "අනපේක්ෂිත දෝෂයක් ඇති විය. ඔබට නැවත උත්සාහ කළ හැක, හෝ දළ විශ්ලේෂණයට ආපසු යා හැක.",
+        tryAgain: "නැවත උත්සාහ කරන්න",
+      },
 
       common: {
         demoPrefix: "UI පෙරදසුන සඳහා නියැදි දත්ත.",
@@ -1349,6 +1377,9 @@ const resources = {
       brand: "Athukorala Group (PVT) LTD.",
       tagline: "பிடிகல இலங்கை",
       search: "தோட்டங்கள், அறிக்கைகள், நோய்களைத் தேடுங்கள்...",
+      searchNoResults: "முடிவுகள் இல்லை",
+      searchTreatmentHint: "நோய் · சிகிச்சை வழிகாட்டி",
+      searchReportHint: "அறிக்கை · அறிக்கைகள்",
       notifications: "அறிவிப்புகள்",
       nav: {
         overview: "மேலோட்டம்",
@@ -1367,6 +1398,17 @@ const resources = {
         reports: "அறிக்கைகள்",
       },
       group: { monitor: "கண்காணிப்பு", predict: "முன்னறிவிப்பு", advise: "ஆலோசனை", manage: "நிர்வாகம்" },
+
+      notFound: {
+        title: "பக்கம் கிடைக்கவில்லை",
+        body: "நீங்கள் தேடும் பக்கம் இல்லை, அல்லது நகர்த்தப்பட்டிருக்கலாம்.",
+        backHome: "மேலோட்டத்திற்குத் திரும்பு",
+      },
+      errorPage: {
+        title: "ஏதோ தவறு நடந்தது",
+        body: "எதிர்பாராத பிழை ஏற்பட்டது. நீங்கள் மீண்டும் முயற்சிக்கலாம், அல்லது மேலோட்டத்திற்குத் திரும்பலாம்.",
+        tryAgain: "மீண்டும் முயற்சிக்கவும்",
+      },
 
       common: {
         demoPrefix: "UI முன்னோட்டத்திற்கான மாதிரி தரவு.",

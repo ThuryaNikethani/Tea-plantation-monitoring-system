@@ -24,9 +24,11 @@ import {
 } from "@/lib/mockData";
 import { formatTimeAgo } from "@/lib/formatTimeAgo";
 import { downloadCsv } from "@/lib/exportCsv";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export default function OverviewPage() {
   const { t } = useTranslation();
+  usePageTitle(t("overview.title"));
   const totalProduction = productionTrend.reduce((a, b) => a + b, 0);
   const avgLoss = (yieldLossTrend.reduce((a, b) => a + b, 0) / yieldLossTrend.length).toFixed(1);
   const highRiskRegions = regions.filter((r) => r.risk === "High").length;

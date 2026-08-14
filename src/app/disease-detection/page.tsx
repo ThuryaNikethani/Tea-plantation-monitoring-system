@@ -14,6 +14,7 @@ import {
   FiDownload,
   FiX,
   FiLayers,
+  FiAlertTriangle,
 } from "react-icons/fi";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
@@ -38,6 +39,7 @@ interface BatchItem {
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const LOW_CONFIDENCE_THRESHOLD = 60;
 
 const severityKeyMap = { Low: "low", Medium: "medium", High: "high" } as const;
 
@@ -54,6 +56,7 @@ export default function DiseaseDetectionPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ScanResult | null>(null);
+  const [notLeaf, setNotLeaf] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -69,6 +72,7 @@ export default function DiseaseDetectionPage() {
       setFileName(file.name);
       setSelectedFile(file);
       setResult(null);
+      setNotLeaf(false);
     },
     [t]
   );
@@ -77,12 +81,19 @@ export default function DiseaseDetectionPage() {
     if (!selectedFile) return;
     setLoading(true);
     setResult(null);
+    setNotLeaf(false);
     try {
       const formData = new FormData();
       formData.append("file", selectedFile);
       const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
+
+      if (data.isLeaf === false) {
+        setNotLeaf(true);
+        toast.error(t("disease.notLeafToast"));
+        return;
+      }
 
       const scanResult: ScanResult = {
         disease: data.disease,
@@ -298,7 +309,7 @@ export default function DiseaseDetectionPage() {
             <h3 className="font-semibold text-foreground">{t("disease.resultTitle")}</h3>
           </CardHeader>
           <CardBody>
-            {!result && !loading && (
+            {!result && !notLeaf && !loading && (
               <div className="flex h-64 flex-col items-center justify-center gap-2 text-center text-foreground-muted">
                 <FiAlertCircle size={28} />
                 <p className="text-sm">{t("disease.emptyResult")}</p>
@@ -308,6 +319,13 @@ export default function DiseaseDetectionPage() {
               <div className="flex h-64 flex-col items-center justify-center gap-2 text-foreground-muted">
                 <FiLoader className="animate-spin text-tea-500" size={28} />
                 <p className="text-sm">{t("disease.runningClassifier")}</p>
+              </div>
+            )}
+            {notLeaf && !loading && (
+              <div className="flex h-64 flex-col items-center justify-center gap-3 text-center">
+                <FiX className="text-foreground-muted" size={32} />
+                <p className="text-lg font-bold text-foreground">{t("disease.notLeafTitle")}</p>
+                <p className="max-w-xs text-sm text-foreground-muted">{t("disease.notLeafBody")}</p>
               </div>
             )}
             {result && !loading && (
@@ -333,6 +351,13 @@ export default function DiseaseDetectionPage() {
                     style={{ width: `${result.confidence}%` }}
                   />
                 </div>
+
+                {result.confidence < LOW_CONFIDENCE_THRESHOLD && (
+                  <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-warning/30 bg-warning-bg px-4 py-3 text-sm text-warning">
+                    <FiAlertTriangle className="mt-0.5 shrink-0" size={16} />
+                    <p>{t("disease.lowConfidenceWarning")}</p>
+                  </div>
+                )}
 
                 {nitrogenLevel && (
                   <div className="mt-5 rounded-xl bg-surface-muted p-4">

@@ -8,11 +8,13 @@ import toast from "react-hot-toast";
 import { FiInfo } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/lib/auth";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export default function LoginPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const { signIn } = useAuth();
+  usePageTitle(t("login.signIn"));
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 

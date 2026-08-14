@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { notifications as initial, type AppNotification } from "@/lib/mockData";
 import { formatTimeAgo } from "@/lib/formatTimeAgo";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const typeIcon: Record<AppNotification["type"], typeof FiCloud> = {
   disease: FiAlertTriangle,
@@ -34,6 +35,7 @@ const filterKeys: { key: "all" | AppNotification["type"]; labelKey: string }[] =
 
 export default function NotificationsPage() {
   const { t } = useTranslation();
+  usePageTitle(t("notificationsPage.title"));
   const [items, setItems] = useState(initial.map((n) => ({ ...n, read: false })));
   const [filter, setFilter] = useState<(typeof filterKeys)[number]["key"]>("all");
 

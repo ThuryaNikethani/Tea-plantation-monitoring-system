@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { regions, harvestUpcoming } from "@/lib/mockData";
 import { downloadCsv } from "@/lib/exportCsv";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 const statusVariant = {
   Optimal: "success",
@@ -24,6 +25,7 @@ const statusKeyMap = {
 
 export default function HarvestPage() {
   const { t } = useTranslation();
+  usePageTitle(t("harvest.title"));
   return (
     <div>
       <SectionHeader title={t("harvest.title")} subtitle={t("harvest.subtitle")} />

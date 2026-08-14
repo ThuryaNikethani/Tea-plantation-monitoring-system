@@ -13,6 +13,7 @@ import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { VarietyYieldChart } from "@/components/charts/VarietyYieldChart";
 import { months, yieldTrend, previousYearYieldTrend, varietyYield, teaVarieties, regions } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 interface FormValues {
   region: string;
@@ -25,6 +26,7 @@ interface FormValues {
 
 export default function YieldPredictionPage() {
   const { t } = useTranslation();
+  usePageTitle(t("yieldPred.title"));
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     defaultValues: { region: regions[0].id, variety: teaVarieties[0], area: 4.5, month: "Jul", rainfall: 180, temperature: 27 },
   });

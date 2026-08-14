@@ -10,6 +10,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { soilTypes, teaVarieties, growthStages, soilTypeKeyMap, growthStageKeyMap } from "@/lib/mockData";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 interface FormValues {
   soilType: string;
@@ -39,6 +40,7 @@ function recommend(values: FormValues): Recommendation {
 
 export default function FertilizerPage() {
   const { t } = useTranslation();
+  usePageTitle(t("fertilizer.title"));
   const { register, handleSubmit, watch } = useForm<FormValues>({
     defaultValues: { soilType: soilTypes[0], variety: teaVarieties[0], growthStage: growthStages[3], area: 4.5 },
   });

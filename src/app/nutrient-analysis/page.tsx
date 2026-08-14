@@ -9,6 +9,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 interface NutrientResult {
   chlorosisLevel: "none" | "mild" | "moderate" | "severe";
@@ -40,6 +41,7 @@ const levelBarColor = {
 
 export default function NutrientAnalysisPage() {
   const { t } = useTranslation();
+  usePageTitle(t("nutrient.title"));
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);

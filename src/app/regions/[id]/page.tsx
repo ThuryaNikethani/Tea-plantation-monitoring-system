@@ -12,6 +12,7 @@ import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { regions, months, riskKeyMap, zoneKeyMap } from "@/lib/mockData";
 import { getRegionHistory } from "@/lib/regionHistory";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 function StatTile({ icon: Icon, label, value }: { icon: typeof FiActivity; label: string; value: string }) {
   return (
@@ -29,6 +30,7 @@ export default function RegionDetailPage() {
   const params = useParams<{ id: string }>();
   const region = regions.find((r) => r.id === params.id);
   const history = region ? getRegionHistory(region.id) : null;
+  usePageTitle(region ? t(`regions.${region.id}.name`) : t("regionDetail.notFoundTitle"));
 
   if (!region || !history) {
     return (

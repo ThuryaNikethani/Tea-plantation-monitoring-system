@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import {
@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/Button";
 import { treatmentGuide, diseaseKeyMap } from "@/lib/mockData";
 import { downloadCsv } from "@/lib/exportCsv";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { predictDisease, preloadLeafModels } from "@/lib/leafAnalysis";
 
 interface ScanResult {
   disease: string;
@@ -39,7 +40,6 @@ interface BatchItem {
   failed?: boolean;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 const LOW_CONFIDENCE_THRESHOLD = 60;
 
 const severityKeyMap = { Low: "low", Medium: "medium", High: "high" } as const;
@@ -63,6 +63,9 @@ export default function DiseaseDetectionPage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
 
+  // Start downloading the models in the background as soon as the page opens.
+  useEffect(() => preloadLeafModels(), []);
+
   const handleFile = useCallback(
     (file: File | undefined) => {
       if (!file) return;
@@ -85,13 +88,9 @@ export default function DiseaseDetectionPage() {
     setResult(null);
     setNotLeaf(false);
     try {
-      const formData = new FormData();
-      formData.append("file", selectedFile);
-      const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
+      const data = await predictDisease(selectedFile);
 
-      if (data.isLeaf === false) {
+      if (!data.isLeaf) {
         setNotLeaf(true);
         toast.error(t("disease.notLeafToast"));
         return;
@@ -160,11 +159,8 @@ export default function DiseaseDetectionPage() {
     for (let i = 0; i < batchItems.length; i++) {
       const item = batchItems[i];
       try {
-        const formData = new FormData();
-        formData.append("file", item.file);
-        const res = await fetch(`${API_URL}/predict`, { method: "POST", body: formData });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
+        const data = await predictDisease(item.file);
+        if (!data.isLeaf) throw new Error(t("disease.notLeafToast"));
         const scanResult: ScanResult = {
           disease: data.disease,
           confidence: data.confidence,

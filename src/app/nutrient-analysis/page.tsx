@@ -10,13 +10,12 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { DemoDataBanner } from "@/components/ui/DemoDataBanner";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { analyzeNutrients } from "@/lib/leafAnalysis";
 
 interface NutrientResult {
   chlorosisLevel: "none" | "mild" | "moderate" | "severe";
   yellowRatio: number;
 }
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const levelKeyMap = {
   none: "levelNone",
@@ -71,13 +70,7 @@ export default function NutrientAnalysisPage() {
     setLoading(true);
     setResult(null);
     try {
-      const formData = new FormData();
-      formData.append("file", selectedFile);
-      const res = await fetch(`${API_URL}/nutrient-analysis`, { method: "POST", body: formData });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("disease.predictionFailed"));
-
-      setResult({ chlorosisLevel: data.chlorosisLevel, yellowRatio: data.yellowRatio });
+      setResult(await analyzeNutrients(selectedFile));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("disease.couldNotReach"));
     } finally {
